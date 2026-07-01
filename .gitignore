@@ -38,3 +38,6 @@ next-env.d.ts
 # IDE / JetBrains
 .idea/
 *.iml
+
+# Claude Code local tooling
+.claude/

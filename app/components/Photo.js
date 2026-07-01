@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import styles from "./Photo.module.css";
 
@@ -7,16 +9,16 @@ export default function Photo({
   size = 280,
   priority = false,
   className = "",
-  fluid = false,
 }) {
   return (
     <Image
-      className={`${styles.photo} ${fluid ? styles.fluid : ""} ${className}`.trim()}
+      className={`${styles.photo} ${className}`.trim()}
       src={src}
       alt={alt}
       width={size}
       height={size}
       priority={priority}
+      style={{ width: size, height: size }}
     />
   );
 }
