@@ -1,3 +1,5 @@
+import ShinyText from "./ShinyText";
+import Sparkles from "./Sparkles";
 import styles from "./Navbar.module.css";
 
 const links = [
@@ -12,7 +14,11 @@ export default function Navbar() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main navigation">
-        <span className={styles.brand}>Jérôme Lin</span>
+        <span className={styles.brand}>
+          <Sparkles>
+            <ShinyText>Jérôme Lin</ShinyText>
+          </Sparkles>
+        </span>
         <ul className={styles.links}>
           {links.map((link) => (
             <li key={link.label}>

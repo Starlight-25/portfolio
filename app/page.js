@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Photo from "./components/Photo";
+import ShinyText from "./components/ShinyText";
+import Sparkles from "./components/Sparkles";
 import styles from "./page.module.css";
 
 const projects = [
@@ -14,11 +16,36 @@ export default function Home() {
     <div className={styles.page}>
       <main className={styles.main}>
         <section className={styles.hero}>
-          <h1 className={styles.title}>Hi, I&apos;m Jérôme Lin</h1>
-          <p className={styles.subtitle}>
-            Student in Computer Science Engineering at EPITA
-          </p>
-          <Photo src="/profile.jpg" alt="Jérôme Lin" priority />
+          <div className={styles.heroText}>
+            <h1 className={styles.title}>
+              Hi, I&apos;m{" "}
+              <Sparkles>
+                <ShinyText>Jérôme Lin</ShinyText>
+              </Sparkles>
+            </h1>
+            <p className={styles.subtitle}>
+              Student in Computer Science Engineering at EPITA
+            </p>
+            <p className={styles.paragraph}>
+              My name is Jérôme Lin, and I am currently a second-year student
+              in the preparatory cycle at EPITA, an engineering school
+              specializing in computer science.
+            </p>
+            <p className={styles.paragraph}>
+              Passionate about programming, technology, and creative
+              projects, I have always been motivated by the idea of using
+              technology to solve problems and bring ideas to life. This
+              portfolio reflects both my academic journey and my personal
+              interests, showcasing projects that demonstrate my technical
+              skills, creativity, and motivation to keep learning.
+            </p>
+          </div>
+          <Photo
+            className={styles.heroPhoto}
+            src="/profile.jpg"
+            alt="Jérôme Lin"
+            priority
+          />
         </section>
 
         <section className={styles.section}>
@@ -62,7 +89,7 @@ export default function Home() {
           <p className={styles.sectionText}>
             Beyond my studies and professional experiences, I&apos;m passionate
             about exploring new ideas and staying curious about the world around
-            me. My interests in music, video editing and even fashion inspire me
+            me. My interests in music, photography and even fashion inspire me
             to keep learning, experimenting, and growing both personally and
             professionally.
           </p>
@@ -77,7 +104,7 @@ export default function Home() {
             <Image
               className={styles.galleryImage}
               src="/video.jpg"
-              alt="Video editing"
+              alt="Photography"
               width={600}
               height={450}
             />
