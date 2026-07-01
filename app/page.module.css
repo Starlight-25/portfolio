@@ -72,7 +72,7 @@
 
 @media (max-width: 600px) {
   .main {
-    padding: 64px 16px;
+    padding: 140px 16px 64px;
     gap: 56px;
   }
 
