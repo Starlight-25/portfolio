@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
 import styles from "./Navbar.module.css";
@@ -15,6 +16,13 @@ export default function Navbar() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main navigation">
         <span className={styles.brand}>
+          <Image
+            className={styles.logo}
+            src="/logo.png"
+            alt=""
+            width={28}
+            height={28}
+          />
           <Sparkles>
             <ShinyText>Jérôme Lin</ShinyText>
           </Sparkles>

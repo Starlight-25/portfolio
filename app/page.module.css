@@ -25,11 +25,12 @@
   padding: 120px 32px;
 }
 
+
 /* Hero */
 .hero {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 40px;
   width: 100%;
@@ -149,6 +150,12 @@
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: 24px;
+  }
+
+  .heroPhoto {
+    width: 220px;
+    height: 220px;
+    aspect-ratio: unset;
   }
 
   .title {

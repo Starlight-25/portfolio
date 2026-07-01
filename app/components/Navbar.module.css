@@ -17,11 +17,18 @@
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   justify-self: start;
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.4px;
   color: var(--foreground);
+}
+
+.logo {
+  border-radius: 6px;
 }
 
 .links {

@@ -7,10 +7,11 @@ export default function Photo({
   size = 280,
   priority = false,
   className = "",
+  fluid = false,
 }) {
   return (
     <Image
-      className={`${styles.photo} ${className}`.trim()}
+      className={`${styles.photo} ${fluid ? styles.fluid : ""} ${className}`.trim()}
       src={src}
       alt={alt}
       width={size}

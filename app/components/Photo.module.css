@@ -5,3 +5,9 @@
   object-fit: cover;
   border-radius: 16px;
 }
+
+.fluid {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+}

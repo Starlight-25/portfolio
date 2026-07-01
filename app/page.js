@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Divider from "./components/Divider";
 import Photo from "./components/Photo";
 import ShinyText from "./components/ShinyText";
 import Sparkles from "./components/Sparkles";
@@ -45,8 +46,11 @@ export default function Home() {
             src="/profile.jpg"
             alt="Jérôme Lin"
             priority
+            fluid
           />
         </section>
+
+        <Divider />
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>My Journey</h2>
@@ -60,6 +64,8 @@ export default function Home() {
           </p>
           <Photo src="/epita.jpg" alt="EPITA neon sign" />
         </section>
+
+        <Divider />
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Projects</h2>
@@ -83,6 +89,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <Divider />
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>My Interests</h2>
