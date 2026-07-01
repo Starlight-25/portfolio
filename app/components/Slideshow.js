@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./Slideshow.module.css";
 
-export default function Slideshow({ images, interval = 5000, size = 280, className = "" }) {
+export default function Slideshow({
+  images,
+  interval = 5000,
+  size = 280,
+  className = "",
+  priority = false,
+}) {
   const [index, setIndex] = useState(0);
 
   const goNext = () => setIndex((i) => (i + 1) % images.length);
@@ -37,6 +43,7 @@ export default function Slideshow({ images, interval = 5000, size = 280, classNa
           alt={image.alt}
           fill
           sizes="(max-width: 600px) 220px, 500px"
+          priority={priority && i === 0}
           className={`${styles.slide} ${i === index ? styles.active : ""}`}
         />
       ))}

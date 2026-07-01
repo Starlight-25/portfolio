@@ -64,7 +64,7 @@ export default function Home() {
         <section className={styles.section}>
           <MatchHeightRow
             photo={Slideshow}
-            photoProps={{ images: journeyPhotos }}
+            photoProps={{ images: journeyPhotos, priority: true }}
             photoPosition="left"
           >
             <h2 className={styles.sectionTitle}>My Journey</h2>
@@ -82,7 +82,10 @@ export default function Home() {
         <Divider />
 
         <section className={styles.section}>
-          <MatchHeightRow photo={Slideshow} photoProps={{ images: projectPhotos }}>
+          <MatchHeightRow
+            photo={Slideshow}
+            photoProps={{ images: projectPhotos, priority: true }}
+          >
             <h2 className={styles.sectionTitle}>Projects</h2>
             <p className={styles.sectionText}>
               Throughout my studies and professional experiences, I&apos;ve
