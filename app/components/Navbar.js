@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
 import styles from "./Navbar.module.css";
 
 const links = [
-  { label: "Home" },
+  { label: "Home", href: "/" },
   { label: "My Journey" },
   { label: "Projects" },
   { label: "My Interests" },
@@ -28,12 +29,20 @@ export default function Navbar() {
           </Sparkles>
         </span>
         <ul className={styles.links}>
-          {links.map((link) => (
-            <li key={link.label}>
-              {/* Links are not wired up yet */}
-              <span className={styles.link}>{link.label}</span>
-            </li>
-          ))}
+          {links.map((link) =>
+            link.href ? (
+              <li key={link.label}>
+                <Link href={link.href} className={styles.link}>
+                  {link.label}
+                </Link>
+              </li>
+            ) : (
+              <li key={link.label}>
+                {/* Not wired up yet */}
+                <span className={styles.link}>{link.label}</span>
+              </li>
+            )
+          )}
         </ul>
       </nav>
     </header>
