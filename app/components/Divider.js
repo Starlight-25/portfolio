@@ -1,5 +1,5 @@
 import styles from "./Divider.module.css";
 
-export default function Divider() {
-  return <hr className={styles.divider} />;
+export default function Divider({ className = "" }) {
+  return <hr className={`${styles.divider} ${className}`.trim()} />;
 }

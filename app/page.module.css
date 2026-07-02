@@ -46,6 +46,7 @@
   font-size: 18px;
   line-height: 32px;
   color: var(--text-secondary);
+  text-align: justify;
 }
 
 /* Sections */
@@ -68,6 +69,7 @@
   font-size: 18px;
   line-height: 32px;
   color: var(--text-secondary);
+  text-align: justify;
 }
 
 @media (max-width: 600px) {
