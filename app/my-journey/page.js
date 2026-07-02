@@ -123,17 +123,8 @@ export default function MyJourney() {
             customers, and took part in restocking, tidying, and
             merchandising to keep the store&apos;s presentation impeccable.
             This experience sharpened my sense of aesthetics and attention to
-            detail. I was proud to receive a positive{" "}
-            <a
-              href="https://maps.app.goo.gl/Sw3AawtADyxVrngD9"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={entryStyles.link}
-              title="Read Tetiana's review on Google Maps"
-            >
-              Google review from a customer
-            </a>{" "}
-            as early as my second week.
+            detail. I was proud to receive a positive Google review from a
+            customer as early as my second week.
           </p>
           <GoogleReview
             href="https://maps.app.goo.gl/Sw3AawtADyxVrngD9"
