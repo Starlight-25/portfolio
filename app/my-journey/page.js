@@ -78,7 +78,7 @@ export default function MyJourney() {
           photoProps={{ images: epitaPhotos }}
           photoPosition="left"
         >
-          <p className={entryStyles.period}>EPITA - 2024-2025</p>
+          <p className={entryStyles.period}>EPITA - 2024-2026</p>
           <p className={styles.paragraph}>
             I am currently a second-year preparatory student at EPITA, a
             leading French school in computer science and IT, where I am
