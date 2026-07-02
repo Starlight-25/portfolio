@@ -1,6 +1,8 @@
 import Divider from "../components/Divider";
 import MatchHeightRow from "../components/MatchHeightRow";
+import ShinyText from "../components/ShinyText";
 import Slideshow from "../components/Slideshow";
+import Sparkles from "../components/Sparkles";
 import styles from "../page.module.css";
 import entryStyles from "./page.module.css";
 
@@ -19,11 +21,31 @@ const epitaPhotos = [
   { src: "/journey/epita-fireworks.jpg", alt: "EPITA campus fireworks" },
 ];
 
+const saipemPhotos = [
+  { src: "/journey/saipem.jpg", alt: "Saipem" },
+  { src: "/journey/saipem-office.jpg", alt: "Landscape office building" },
+  { src: "/journey/saipem-desk.jpg", alt: "Saipem desk" },
+  { src: "/journey/drilling-machine.png", alt: "Drilling machine digital twin" },
+  { src: "/journey/saipem-team.jpg", alt: "Saipem team lunch" },
+  { src: "/journey/saipem-la-defense.jpg", alt: "La Défense" },
+];
+
 export default function MyJourney() {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
-        <h1 className={styles.title}>My Journey</h1>
+        <div className={entryStyles.header}>
+          <h1 className={styles.title}>
+            <Sparkles>
+              <ShinyText>My Journey</ShinyText>
+            </Sparkles>
+          </h1>
+          <p className={styles.subtitle}>
+            A path shaped by my studies, internships, and professional
+            experiences, where each step has helped me grow and define my
+            goals.
+          </p>
+        </div>
 
         <Divider />
 
@@ -57,6 +79,21 @@ export default function MyJourney() {
             software engineering. As part of my studies, I also work on
             various projects, applying my skills to practical challenges and
             gaining hands-on experience.
+          </p>
+        </MatchHeightRow>
+
+        <Divider />
+
+        <MatchHeightRow photo={Slideshow} photoProps={{ images: saipemPhotos }}>
+          <p className={entryStyles.period}>Internship in Saipem SA - June-July 2025</p>
+          <p className={styles.paragraph}>
+            Saipem S.A. is a company specialized in engineering,
+            construction, and services for the energy, oil, gas, and
+            infrastructure sectors, often handling complex projects in
+            challenging environments such as deep offshore or desert areas.
+            During a two-month internship, I developed a digital twin of a
+            drilling machine, gaining hands-on experience in industrial
+            modeling and simulation.
           </p>
         </MatchHeightRow>
       </main>
