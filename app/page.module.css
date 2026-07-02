@@ -1,0 +1,97 @@
+.page {
+  --background: #fafafa;
+  --foreground: #fff;
+
+  --text-primary: #000;
+  --text-secondary: #666;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-geist-sans);
+  background-color: var(--background);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 80px;
+  background-color: var(--foreground);
+  padding: 120px 32px;
+}
+
+
+.title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 56px;
+  letter-spacing: -2.4px;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 20px;
+  line-height: 32px;
+  text-wrap: balance;
+  color: var(--text-secondary);
+}
+
+.paragraph {
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--text-secondary);
+}
+
+/* Sections */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+
+.sectionText {
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 140px 16px 64px;
+    gap: 56px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 42px;
+    letter-spacing: -1.6px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .sectionTitle {
+    font-size: 24px;
+  }
+
+  .sectionText {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
