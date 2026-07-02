@@ -12,3 +12,9 @@
   letter-spacing: 0.2px;
   color: var(--text-secondary);
 }
+
+.link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

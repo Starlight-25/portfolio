@@ -30,6 +30,13 @@ const saipemPhotos = [
   { src: "/journey/saipem-la-defense.jpg", alt: "La Défense" },
 ];
 
+const tommyPhotos = [
+  { src: "/journey/tommy-facade.jpg", alt: "Tommy Hilfiger Capucines storefront" },
+  { src: "/journey/tommy-store.jpg", alt: "Tommy Hilfiger store interior" },
+  { src: "/journey/tommy-accessories.jpg", alt: "Tommy Hilfiger accessories display" },
+  { src: "/journey/tommy-team.jpg", alt: "Tommy Hilfiger team" },
+];
+
 export default function MyJourney() {
   return (
     <div className={styles.page}>
@@ -94,6 +101,37 @@ export default function MyJourney() {
             During a two-month internship, I developed a digital twin of a
             drilling machine, gaining hands-on experience in industrial
             modeling and simulation.
+          </p>
+        </MatchHeightRow>
+
+        <Divider />
+
+        <MatchHeightRow
+          photo={Slideshow}
+          photoProps={{ images: tommyPhotos }}
+          photoPosition="left"
+        >
+          <p className={entryStyles.period}>
+            Retail Internship at Tommy Hilfiger, Paris (Capucines) - December
+            2025 – February 2026
+          </p>
+          <p className={styles.paragraph}>
+            Tommy Hilfiger&apos;s Capucines store in Paris is the
+            brand&apos;s largest boutique in Europe. During this retail
+            internship, I developed strong sales techniques while assisting
+            customers, and took part in restocking, tidying, and
+            merchandising to keep the store&apos;s presentation impeccable.
+            This experience sharpened my sense of aesthetics and attention to
+            detail. I was proud to receive a positive{" "}
+            <a
+              href="https://maps.app.goo.gl/Sw3AawtADyxVrngD9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={entryStyles.link}
+            >
+              Google review from a customer
+            </a>{" "}
+            as early as my second week.
           </p>
         </MatchHeightRow>
       </main>
