@@ -1,4 +1,5 @@
 import Divider from "../components/Divider";
+import GoogleReview from "../components/GoogleReview";
 import MatchHeightRow from "../components/MatchHeightRow";
 import ShinyText from "../components/ShinyText";
 import Slideshow from "../components/Slideshow";
@@ -128,11 +129,31 @@ export default function MyJourney() {
               target="_blank"
               rel="noopener noreferrer"
               className={entryStyles.link}
+              title="Read Tetiana's review on Google Maps"
             >
               Google review from a customer
             </a>{" "}
             as early as my second week.
           </p>
+          <GoogleReview
+            href="https://maps.app.goo.gl/Sw3AawtADyxVrngD9"
+            avatar="https://lh3.googleusercontent.com/a/ACg8ocK54OHID1af5AMIlZy3hsEVz15ceZBSldcJFEux8t_TiX8QY_w=w144-h144-p-rp-mo-ba12-br100"
+            name="Tetiana Kozachuk"
+            rating={5}
+            relativeTime="il y a 5 mois"
+            visitInfo="Visité en janvier"
+          >
+            Je tiens à exprimer ma grande satisfaction concernant le service
+            exceptionnel fourni par le vendeur-conseiller Jerome au magasin
+            Tommy Hilfiger. Dès mon arrivée, il s&apos;est montré très
+            accueillant, professionnel et attentif à mes besoins. Grâce à ses
+            conseils pertinents, sa parfaite connaissance des produits et son
+            sens du détail, j&apos;ai pu faire un excellent choix en toute
+            confiance. Jerome a su créer une expérience d&apos;achat agréable
+            et personnalisée. Un grand merci pour son amabilité et son
+            professionnalisme. Je recommande vivement ce magasin et tout
+            particulièrement Jerome !
+          </GoogleReview>
         </MatchHeightRow>
       </main>
     </div>
