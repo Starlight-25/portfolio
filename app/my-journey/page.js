@@ -54,7 +54,7 @@ export default function MyJourney() {
           </p>
         </div>
 
-        <Divider />
+        <Divider className={entryStyles.headerDivider} />
 
         <MatchHeightRow photo={Slideshow} photoProps={{ images: lyceePhotos }}>
           <p className={entryStyles.period}>

@@ -6,6 +6,16 @@
   width: 100%;
 }
 
+.headerDivider {
+  margin-top: -56px;
+}
+
+@media (max-width: 600px) {
+  .headerDivider {
+    margin-top: -40px;
+  }
+}
+
 .period {
   font-size: 22px;
   font-weight: 600;
