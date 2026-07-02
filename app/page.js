@@ -7,22 +7,22 @@ import Sparkles from "./components/Sparkles";
 import styles from "./page.module.css";
 
 const journeyPhotos = [
-  { src: "/epita.jpg", alt: "EPITA neon sign" },
-  { src: "/epita-campus.jpg", alt: "EPITA campus" },
-  { src: "/lycee.jpg", alt: "Lycée Sainte-Thérèse" },
+  { src: "/journey/epita.jpg", alt: "EPITA neon sign" },
+  { src: "/journey/epita-campus.jpg", alt: "EPITA campus" },
+  { src: "/journey/lycee.jpg", alt: "Lycée Sainte-Thérèse" },
 ];
 
 const projectPhotos = [
-  { src: "/project1.png", alt: "Project 1" },
-  { src: "/project2.png", alt: "An Era of the Seas" },
-  { src: "/project3.png", alt: "Project 3" },
-  { src: "/project4.png", alt: "Project 4" },
+  { src: "/projects/project1.png", alt: "Project 1" },
+  { src: "/projects/project2.png", alt: "An Era of the Seas" },
+  { src: "/projects/project3.png", alt: "Project 3" },
+  { src: "/projects/project4.png", alt: "Project 4" },
 ];
 
 const interestPhotos = [
-  { src: "/music.jpg", alt: "Orchestra concert" },
-  { src: "/video.jpg", alt: "Photography" },
-  { src: "/fashion.jpg", alt: "LVMH Dreamscape exhibition" },
+  { src: "/interests/music.jpg", alt: "Orchestra concert" },
+  { src: "/interests/video.jpg", alt: "Photography" },
+  { src: "/interests/fashion.jpg", alt: "LVMH Dreamscape exhibition" },
 ];
 
 export default function Home() {
@@ -32,7 +32,7 @@ export default function Home() {
         <section>
           <MatchHeightRow
             photo={Photo}
-            photoProps={{ src: "/profile.jpg", alt: "Jérôme Lin", priority: true }}
+            photoProps={{ src: "/hero/profile.jpg", alt: "Jérôme Lin", priority: true }}
           >
             <h1 className={styles.title}>
               Hi, I&apos;m{" "}
