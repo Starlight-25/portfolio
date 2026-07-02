@@ -7,34 +7,34 @@ import styles from "../page.module.css";
 import entryStyles from "./page.module.css";
 
 const lyceePhotos = [
-  { src: "/journey/arrivee-lycee.jpg", alt: "Arrival at Institution Sainte-Thérèse" },
-  { src: "/journey/lycee.jpg", alt: "Lycée Sainte-Thérèse" },
-  { src: "/journey/prom-group.jpg", alt: "Graduation prom with friends" },
-  { src: "/journey/prom-duo.jpg", alt: "Graduation prom" },
-  { src: "/journey/yearbook.jpg", alt: "Lycée Sainte-Thérèse yearbook" },
+  { src: "/journey/lycee/lycee.jpg", alt: "Lycée Sainte-Thérèse" },
+  { src: "/journey/lycee/arrivee-lycee.jpg", alt: "Arrival at Institution Sainte-Thérèse" },
+  { src: "/journey/lycee/prom-group.jpg", alt: "Graduation prom with friends" },
+  { src: "/journey/lycee/prom-duo.jpg", alt: "Graduation prom" },
+  { src: "/journey/lycee/yearbook.jpg", alt: "Lycée Sainte-Thérèse yearbook" },
 ];
 
 const epitaPhotos = [
-  { src: "/journey/epita.jpg", alt: "EPITA neon sign" },
-  { src: "/journey/epita-campus.jpg", alt: "EPITA campus" },
-  { src: "/journey/epita-group.jpg", alt: "EPITA classmates" },
-  { src: "/journey/epita-fireworks.jpg", alt: "EPITA campus fireworks" },
+  { src: "/journey/epita/epita.jpg", alt: "EPITA neon sign" },
+  { src: "/journey/epita/epita-campus.jpg", alt: "EPITA campus" },
+  { src: "/journey/epita/epita-group.jpg", alt: "EPITA classmates" },
+  { src: "/journey/epita/epita-fireworks.jpg", alt: "EPITA campus fireworks" },
 ];
 
 const saipemPhotos = [
-  { src: "/journey/saipem.jpg", alt: "Saipem" },
-  { src: "/journey/saipem-office.jpg", alt: "Landscape office building" },
-  { src: "/journey/saipem-desk.jpg", alt: "Saipem desk" },
-  { src: "/journey/drilling-machine.png", alt: "Drilling machine digital twin" },
-  { src: "/journey/saipem-team.jpg", alt: "Saipem team lunch" },
-  { src: "/journey/saipem-la-defense.jpg", alt: "La Défense" },
+  { src: "/journey/saipem/saipem.jpg", alt: "Saipem" },
+  { src: "/journey/saipem/saipem-office.jpg", alt: "Landscape office building" },
+  { src: "/journey/saipem/saipem-desk.jpg", alt: "Saipem desk" },
+  { src: "/journey/saipem/drilling-machine.png", alt: "Drilling machine digital twin" },
+  { src: "/journey/saipem/saipem-team.jpg", alt: "Saipem team lunch" },
+  { src: "/journey/saipem/saipem-la-defense.jpg", alt: "La Défense" },
 ];
 
 const tommyPhotos = [
-  { src: "/journey/tommy-facade.jpg", alt: "Tommy Hilfiger Capucines storefront" },
-  { src: "/journey/tommy-store.jpg", alt: "Tommy Hilfiger store interior" },
-  { src: "/journey/tommy-accessories.jpg", alt: "Tommy Hilfiger accessories display" },
-  { src: "/journey/tommy-team.jpg", alt: "Tommy Hilfiger team" },
+  { src: "/journey/tommy/tommy-facade.jpg", alt: "Tommy Hilfiger Capucines storefront" },
+  { src: "/journey/tommy/tommy-store.jpg", alt: "Tommy Hilfiger store interior" },
+  { src: "/journey/tommy/tommy-accessories.jpg", alt: "Tommy Hilfiger accessories display" },
+  { src: "/journey/tommy/tommy-team.jpg", alt: "Tommy Hilfiger team" },
 ];
 
 export default function MyJourney() {
