@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./ProjectCard.module.css";
 
-export default function ProjectCard({ image, alt, title, priority = false, children }) {
+export default function ProjectCard({ image, alt, title, href, priority = false, children }) {
   return (
     <article className={styles.card}>
       <div className={styles.imageWrapper}>
@@ -16,6 +16,11 @@ export default function ProjectCard({ image, alt, title, priority = false, child
       </div>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{children}</p>
+      {href && (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={styles.button}>
+          See more
+        </a>
+      )}
     </article>
   );
 }
