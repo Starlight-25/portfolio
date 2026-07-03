@@ -43,7 +43,7 @@ export default function Slideshow({
           alt={image.alt}
           fill
           sizes="(max-width: 600px) 220px, 500px"
-          priority={priority && i === 0}
+          priority={priority}
           className={`${styles.slide} ${i === index ? styles.active : ""}`}
         />
       ))}
