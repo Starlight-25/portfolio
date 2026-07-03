@@ -7,16 +7,16 @@ import Sparkles from "./components/Sparkles";
 import styles from "./page.module.css";
 
 const journeyPhotos = [
-  { src: "/journey/epita.jpg", alt: "EPITA neon sign" },
-  { src: "/journey/epita-campus.jpg", alt: "EPITA campus" },
-  { src: "/journey/lycee.jpg", alt: "Lycée Sainte-Thérèse" },
+  { src: "/journey/epita/epita.jpg", alt: "EPITA neon sign" },
+  { src: "/journey/epita/epita-campus.jpg", alt: "EPITA campus" },
+  { src: "/journey/lycee/lycee.jpg", alt: "Lycée Sainte-Thérèse" },
 ];
 
 const projectPhotos = [
-  { src: "/projects/project1.png", alt: "Project 1" },
-  { src: "/projects/project2.png", alt: "An Era of the Seas" },
-  { src: "/projects/project3.png", alt: "Project 3" },
-  { src: "/projects/project4.png", alt: "Project 4" },
+  { src: "/projects/time-tracker.png", alt: "Time tracker" },
+  { src: "/projects/era-of-the-seas.png", alt: "An Era of the Seas" },
+  { src: "/projects/drilling-machine-digital-twin.png", alt: "Drilling Machine Digital Twin" },
+  { src: "/projects/elysian-realm-guide.png", alt: "Elysian Realm Guide" },
 ];
 
 const interestPhotos = [
