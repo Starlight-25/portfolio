@@ -1,0 +1,112 @@
+import Divider from "../components/Divider";
+import ShinyText from "../components/ShinyText";
+import SkillChip from "../components/SkillChip";
+import Sparkles from "../components/Sparkles";
+import styles from "../page.module.css";
+import pageStyles from "./page.module.css";
+
+const languages = [
+  { name: "C", icon: "c" },
+  { name: "C#", icon: "csharp" },
+  { name: "CSS", icon: "css" },
+  { name: "HTML", icon: "html5" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "JSON", icon: "json" },
+  { name: "LaTeX", icon: "latex" },
+  { name: "Lua", icon: "lua" },
+  { name: "OCaml", icon: "ocaml" },
+  { name: "Python", icon: "python" },
+  { name: "React", icon: "react" },
+  { name: "Rust", icon: "rust" },
+];
+
+const software = [
+  { name: "Adobe After Effects", icon: "aftereffects" },
+  { name: "Adobe Illustrator", icon: "illustrator" },
+  { name: "Adobe Lightroom" },
+  { name: "Adobe Photoshop", icon: "photoshop" },
+  { name: "Adobe Premiere Pro", icon: "premierepro" },
+  { name: "Blender", icon: "blender" },
+  { name: "Firebase Realtime Database", icon: "firebase" },
+  { name: "JetBrains Rider", icon: "rider" },
+  { name: "JetBrains WebStorm", icon: "webstorm" },
+  { name: "Notion", icon: "notion" },
+  { name: "Unity", icon: "unity" },
+  { name: "VS Code", icon: "vscode" },
+];
+
+const operatingSystems = [
+  { name: "Linux", icon: "linux" },
+  { name: "Windows", icon: "windows11" },
+];
+
+const softSkills = [
+  "Project management and planning",
+  "Organization and work structuring",
+  "Problem analysis and solving",
+  "Critical thinking and decision making",
+  "Time management and task prioritization",
+  "Teamwork and team coordination",
+  "Documentation and effective communication",
+  "Adaptability",
+  "Creativity and innovation",
+  "Aesthetic sense",
+  "Communication techniques",
+];
+
+function SkillGroup({ label, items }) {
+  return (
+    <div className={pageStyles.group}>
+      <h3 className={pageStyles.groupTitle}>{label}</h3>
+      <div className={pageStyles.chips}>
+        {items.map((item) => (
+          <SkillChip key={item.name} icon={item.icon}>
+            {item.name}
+          </SkillChip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Skills() {
+  return (
+    <div className={styles.page}>
+      <main className={styles.main}>
+        <div className={pageStyles.header}>
+          <h1 className={styles.title}>
+            <Sparkles>
+              <ShinyText>Skills</ShinyText>
+            </Sparkles>
+          </h1>
+          <p className={styles.subtitle}>
+            The languages, tools, and abilities I rely on to bring projects
+            to life, on both the technical and human side.
+          </p>
+        </div>
+
+        <Divider />
+
+        <section className={pageStyles.section}>
+          <h2 className={styles.sectionTitle}>Hard Skills</h2>
+          <SkillGroup label="Languages" items={languages} />
+          <SkillGroup label="Software" items={software} />
+          <SkillGroup label="Operating System" items={operatingSystems} />
+        </section>
+
+        <Divider />
+
+        <section className={pageStyles.section}>
+          <h2 className={styles.sectionTitle}>Soft Skills</h2>
+          <ul className={pageStyles.softSkillsList}>
+            {softSkills.map((skill) => (
+              <li key={skill} className={pageStyles.softSkillsItem}>
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </div>
+  );
+}
