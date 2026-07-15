@@ -109,9 +109,10 @@ export default function Home() {
             <p className={styles.sectionText}>
               Beyond my studies and professional experiences, I&apos;m
               passionate about exploring new ideas and staying curious about
-              the world around me. My interests in music, photography and
-              even fashion inspire me to keep learning, experimenting, and
-              growing both personally and professionally.
+              the world around me. My interests in music, photography, and
+              fashion, along with my volunteering to represent EPITA as a
+              school ambassador, inspire me to keep learning, experimenting,
+              and growing both personally and professionally.
             </p>
           </MatchHeightRow>
         </section>
