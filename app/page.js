@@ -21,7 +21,7 @@ const projectPhotos = [
 
 const interestPhotos = [
   { src: "/interests/music/music.jpg", alt: "Orchestra concert" },
-  { src: "/interests/video.jpg", alt: "Photography" },
+  { src: "/interests/fashion/2025-06-14 12.00.41.jpg", alt: "LVMH Dreamscape" },
   { src: "/interests/fashion/fashion.jpg", alt: "LVMH Dreamscape exhibition" },
 ];
 
