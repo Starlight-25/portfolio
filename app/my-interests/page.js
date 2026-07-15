@@ -37,6 +37,22 @@ const photoEditingPhotos = [
   { src: "/interests/photo/2026-07-10 02.40.55.jpg", alt: "Photo editing" },
 ];
 
+const fashionPhotos = [
+  { src: "/interests/fashion/2025-06-14 12.00.41.jpg", alt: "LVMH Dreamscape" },
+  { src: "/interests/fashion/2025-06-14 14.53.36.jpg", alt: "LVMH heritage wall" },
+  { src: "/interests/fashion/2025-11-14 00.23.56.jpg", alt: "Galeries Lafayette" },
+  { src: "/interests/fashion/2025-11-21 23.02.55.jpg", alt: "Louis Vuitton storefront" },
+  { src: "/interests/fashion/2025-11-25 22.33.45.jpg", alt: "Louis Vuitton Champs-Élysées" },
+  { src: "/interests/fashion/2025-11-25 22.33.48.jpg", alt: "Christian Dior storefront" },
+  { src: "/interests/fashion/2026-06-27 20.56.51.jpg", alt: "Galeries Lafayette interior" },
+  { src: "/interests/fashion/2026-07-01 19.16.14.jpg", alt: "Louis Vuitton department store" },
+  { src: "/interests/fashion/2026-07-14 23.21.41.jpg", alt: "Chanel products" },
+  { src: "/interests/fashion/2026-05-29 19.29.03.jpg", alt: "Galeries Lafayette Dior installation" },
+  { src: "/interests/fashion/2026-06-02 18.49.23.jpg", alt: "Calvin Klein Champs-Élysées" },
+  { src: "/interests/fashion/2026-07-01 19.19.37.jpg", alt: "Tommy Hilfiger Champs-Élysées" },
+  { src: "/interests/fashion/fashion.jpg", alt: "LVMH Dreamscape exhibition" },
+];
+
 export default function MyInterests() {
   return (
     <div className={styles.page}>
@@ -85,6 +101,22 @@ export default function MyInterests() {
             sense of composition, light, and visual storytelling. I love
             experimenting with color grading, contrast, and atmosphere to
             give each shot a unique and powerful identity.
+          </p>
+        </MatchHeightRow>
+
+        <Divider />
+
+        <MatchHeightRow photo={Slideshow} photoProps={{ images: fashionPhotos }}>
+          <p className={entryStyles.period}>Luxury and Fashion</p>
+          <p className={styles.paragraph}>
+            I&apos;ve always been fascinated by the world of luxury and
+            fashion, not only for its elegance and creativity but also for
+            its rich cultural history. I enjoy learning about the evolution
+            of iconic brands and how they blend tradition with innovation.
+            Companies like LVMH, Chanel, and Hermès, which represent the
+            pinnacle of craftsmanship and heritage, perfectly illustrate how
+            timeless style, independent vision, and modern innovation can
+            coexist to shape global culture.
           </p>
         </MatchHeightRow>
       </main>
