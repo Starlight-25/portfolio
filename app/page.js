@@ -20,7 +20,7 @@ const projectPhotos = [
 ];
 
 const interestPhotos = [
-  { src: "/interests/music.jpg", alt: "Orchestra concert" },
+  { src: "/interests/music/music.jpg", alt: "Orchestra concert" },
   { src: "/interests/video.jpg", alt: "Photography" },
   { src: "/interests/fashion.jpg", alt: "LVMH Dreamscape exhibition" },
 ];

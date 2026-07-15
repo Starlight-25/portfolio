@@ -1,0 +1,24 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.headerDivider {
+  margin-top: -56px;
+}
+
+@media (max-width: 600px) {
+  .headerDivider {
+    margin-top: -40px;
+  }
+}
+
+.period {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text-secondary);
+}
