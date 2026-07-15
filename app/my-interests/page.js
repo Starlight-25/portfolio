@@ -25,7 +25,6 @@ const photoEditingPhotos = [
   { src: "/interests/photo/2025-11-25 22.31.14.jpg", alt: "Photo editing" },
   { src: "/interests/photo/2025-11-25 22.33.37.jpg", alt: "Photo editing" },
   { src: "/interests/photo/2025-12-18 13.43.12.jpg", alt: "Photo editing" },
-  { src: "/interests/photo/2025-12-18 13.44.00.jpg", alt: "Photo editing" },
   { src: "/interests/photo/2026-01-07 23.35.43.jpg", alt: "Photo editing" },
   { src: "/interests/photo/2026-02-03 21.34.55.jpg", alt: "Photo editing" },
   { src: "/interests/photo/2026-02-25 20.36.29.jpg", alt: "Photo editing" },
@@ -51,6 +50,15 @@ const fashionPhotos = [
   { src: "/interests/fashion/2026-06-02 18.49.23.jpg", alt: "Calvin Klein Champs-Élysées" },
   { src: "/interests/fashion/2026-07-01 19.19.37.jpg", alt: "Tommy Hilfiger Champs-Élysées" },
   { src: "/interests/fashion/fashion.jpg", alt: "LVMH Dreamscape exhibition" },
+];
+
+const ambassadorPhotos = [
+  { src: "/interests/ambassador/2025-11-21 11.07.19.jpg", alt: "EPITA ambassador event" },
+  { src: "/interests/ambassador/2025-11-21 11.08.28.jpg", alt: "EPITA forum booth" },
+  { src: "/interests/ambassador/2025-12-15 17.28.53.jpg", alt: "EPITA outreach booth setup" },
+  { src: "/interests/ambassador/2025-12-18 13.43.20.jpg", alt: "Wearing the EPITA ambassador polo" },
+  { src: "/interests/ambassador/2025-12-18 13.43.50.jpg", alt: "EPITA presentation setup at a school" },
+  { src: "/interests/ambassador/2025-12-18 13.44.00.jpg", alt: "EPITA outreach event" },
 ];
 
 export default function MyInterests() {
@@ -117,6 +125,28 @@ export default function MyInterests() {
             pinnacle of craftsmanship and heritage, perfectly illustrate how
             timeless style, independent vision, and modern innovation can
             coexist to shape global culture.
+          </p>
+        </MatchHeightRow>
+
+        <Divider />
+
+        <MatchHeightRow
+          photo={Slideshow}
+          photoProps={{ images: ambassadorPhotos }}
+          photoPosition="left"
+        >
+          <p className={entryStyles.period}>
+            School Ambassador &amp; Communication
+          </p>
+          <p className={styles.paragraph}>
+            I am highly involved in my school&apos;s commercial communication
+            and outreach activities at EPITA. I regularly represent my school
+            at numerous public events, including open days (JPO) and high
+            school forums, where I introduce prospective students to our
+            programs and values. This experience has allowed me to sharpen my
+            public speaking and interpersonal skills, finding great
+            fulfillment in sharing my passion for technology and guiding the
+            next generation of students in their academic choices.
           </p>
         </MatchHeightRow>
       </main>
