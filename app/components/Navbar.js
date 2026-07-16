@@ -10,7 +10,7 @@ const links = [
   { label: "Projects", href: "/projects" },
   { label: "Skills", href: "/skills" },
   { label: "My Interests", href: "/my-interests" },
-  { label: "Contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
