@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import NavLinks from "./NavLinks";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
 import styles from "./Navbar.module.css";
@@ -29,22 +29,7 @@ export default function Navbar() {
             <ShinyText>Jérôme Lin</ShinyText>
           </Sparkles>
         </span>
-        <ul className={styles.links}>
-          {links.map((link) =>
-            link.href ? (
-              <li key={link.label}>
-                <Link href={link.href} className={styles.link}>
-                  {link.label}
-                </Link>
-              </li>
-            ) : (
-              <li key={link.label}>
-                {/* Not wired up yet */}
-                <span className={styles.link}>{link.label}</span>
-              </li>
-            )
-          )}
-        </ul>
+        <NavLinks links={links} />
       </nav>
     </header>
   );
