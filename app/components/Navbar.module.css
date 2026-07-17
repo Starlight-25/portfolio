@@ -44,11 +44,6 @@
 
 /* Apple-style liquid glass pill, slides between hovered links */
 .glass {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  border-radius: 999px;
   background:
     linear-gradient(
       180deg,
@@ -65,13 +60,6 @@
     inset 0 -6px 10px -6px rgba(0, 0, 0, 0.14),
     0 1px 3px rgba(0, 0, 0, 0.12),
     0 8px 20px rgba(0, 0, 0, 0.14);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform 0.4s cubic-bezier(0.3, 1.3, 0.55, 1),
-    width 0.4s cubic-bezier(0.3, 1.3, 0.55, 1),
-    height 0.4s cubic-bezier(0.3, 1.3, 0.55, 1),
-    opacity 0.25s ease;
 }
 
 /* Specular glints where light enters (top) and exits (bottom) the lens */
@@ -117,19 +105,9 @@
   mask-composite: exclude;
 }
 
-.glassVisible {
-  opacity: 1;
-}
-
 @media (hover: none) {
   .glass {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glass {
-    transition: opacity 0.2s ease;
   }
 }
 
@@ -140,7 +118,7 @@
   border-radius: 999px;
   font-size: 15px;
   font-weight: 500;
-  color: #555;
+  color: #000;
   cursor: default;
   transition: color 0.2s, transform 0.15s ease;
 }
@@ -149,11 +127,36 @@ a.link {
   cursor: pointer;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .link:hover {
-    color: var(--foreground);
-  }
+/* Neon indicator for the active page, slides on navigation */
+.neon {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 3px 14px rgba(29, 78, 216, 0.3);
+}
 
+.neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(170, 195, 255, 0.5),
+    rgba(90, 125, 255, 0.15) 45%,
+    rgba(80, 120, 255, 0.95)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@media (hover: hover) and (pointer: fine) {
   a.link:active {
     transform: scale(0.96);
   }
