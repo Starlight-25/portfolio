@@ -25,9 +25,11 @@ export default function Navbar() {
             width={28}
             height={28}
           />
-          <Sparkles>
-            <ShinyText>Jérôme Lin</ShinyText>
-          </Sparkles>
+          <span className={styles.brandName}>
+            <Sparkles>
+              <ShinyText>Jérôme Lin</ShinyText>
+            </Sparkles>
+          </span>
         </span>
         <NavLinks links={links} />
       </nav>

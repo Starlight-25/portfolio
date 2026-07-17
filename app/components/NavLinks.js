@@ -43,7 +43,7 @@ export default function NavLinks({ links }) {
       {links.map((link) => {
         const isActive = pathname === link.href;
         return (
-          <li key={link.label}>
+          <li key={link.label} className={styles.navItem}>
             <Link
               href={link.href}
               ref={isActive ? activeRef : null}
