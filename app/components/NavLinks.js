@@ -39,7 +39,7 @@ export default function NavLinks({ links }) {
       onMouseLeave={() => glassRef.current?.hide()}
     >
       <SlidingPill ref={glassRef} className={styles.glass} />
-      <SlidingPill ref={neonRef} className={styles.neon} />
+      <SlidingPill ref={neonRef} className={styles.neon} appearScale={0} />
       {links.map((link) => {
         const isActive = pathname === link.href;
         return (

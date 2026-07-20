@@ -58,8 +58,7 @@
 @media (prefers-reduced-motion: reduce) {
   .logo,
   .brandName,
-  .navItem,
-  .neon {
+  .navItem {
     animation: none;
   }
 }
@@ -170,18 +169,12 @@ a.link {
   }
 }
 
-/* Neon indicator for the active page, slides on navigation */
+/* Neon indicator for the active page: inflates like a bubble on page load
+   (via SlidingPill appearScale={0}), then slides on navigation */
 .neon {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.06),
     0 3px 14px rgba(29, 78, 216, 0.3);
-  animation: neonIntro 0.9s ease backwards;
-}
-
-@keyframes neonIntro {
-  from {
-    opacity: 0;
-  }
 }
 
 .neon::before {
