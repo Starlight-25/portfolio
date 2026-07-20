@@ -1,9 +1,25 @@
+"use client";
+
 import Image from "next/image";
+import useRevealOnScroll from "./useRevealOnScroll";
 import styles from "./ProjectCard.module.css";
 
+const REVEAL_OPTIONS = { threshold: 0.15 };
+
 export default function ProjectCard({ image, alt, title, href, priority = false, children }) {
+  const [ref, revealed, from] = useRevealOnScroll(REVEAL_OPTIONS);
   return (
-    <article className={styles.card}>
+    <article
+      ref={ref}
+      className={[
+        styles.card,
+        styles.cardReveal,
+        from === "above" ? styles.fromAbove : styles.fromBelow,
+        revealed ? styles.revealed : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className={styles.imageWrapper}>
         <Image
           src={image}
