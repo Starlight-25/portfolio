@@ -27,6 +27,7 @@ export default function Navbar() {
               alt=""
               width={28}
               height={28}
+              priority
             />
           </Pop>
           <Reveal className={styles.brandName}>
