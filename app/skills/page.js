@@ -109,7 +109,10 @@ export default function Skills() {
           <ul className={pageStyles.softSkillsList}>
             {softSkills.map((skill) => (
               <li key={skill} className={pageStyles.softSkillsItem}>
-                {skill}
+                <Pop whenVisible stagger={0.05} className={pageStyles.softSkillsDot} />
+                <Reveal whenVisible stagger={0.05} className={pageStyles.softSkillsText}>
+                  {skill}
+                </Reveal>
               </li>
             ))}
           </ul>
