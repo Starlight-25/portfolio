@@ -23,7 +23,7 @@ export const CONTACT = {
 // then add an email service + a template and copy the three IDs below.
 // The template must use these variables: {{from_name}}, {{reply_to}}, {{message}}
 export const EMAILJS = {
-  serviceId: "YOUR_SERVICE_ID", // TODO
-  templateId: "YOUR_TEMPLATE_ID", // TODO
-  publicKey: "YOUR_PUBLIC_KEY", // TODO
+  serviceId: "service_k7n2q5f",
+  templateId: "template_kdi9w3b",
+  publicKey: "UvSHhanvTAveFkG-i",
 };
