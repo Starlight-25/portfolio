@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import useRevealOnScroll from "./useRevealOnScroll";
 import styles from "./MatchHeightRow.module.css";
 
 const MOBILE_BREAKPOINT = 600;
@@ -9,18 +10,19 @@ const DEFAULT_SIZE = 280;
 // The photo can never take more than this share of the row's width, so it
 // can't squeeze the text column into wrapping taller and growing further.
 const MAX_PHOTO_SHARE = 0.42;
+const REVEAL_OPTIONS = { threshold: 0.2 };
 
 export default function MatchHeightRow({
   photo: PhotoComponent,
   photoProps = {},
   photoPosition = "right",
+  header = null,
   children,
 }) {
   const rowRef = useRef(null);
   const textRef = useRef(null);
-  const photoRef = useRef(null);
   const [size, setSize] = useState(DEFAULT_SIZE);
-  const [revealed, setRevealed] = useState(false);
+  const [photoRef, revealed] = useRevealOnScroll(REVEAL_OPTIONS);
 
   useEffect(() => {
     const rowEl = rowRef.current;
@@ -49,24 +51,6 @@ export default function MatchHeightRow({
     };
   }, []);
 
-  // Reveal the photo once, the first time it scrolls into view
-  useEffect(() => {
-    const photoEl = photoRef.current;
-    if (!photoEl) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(photoEl);
-    return () => observer.disconnect();
-  }, []);
-
   const photoEl = (
     <div
       ref={photoRef}
@@ -81,9 +65,22 @@ export default function MatchHeightRow({
       <PhotoComponent {...photoProps} size={size} />
     </div>
   );
+  // The header (if any) sits above the sliding content and stays static
   const textEl = (
     <div ref={textRef} className={styles.text}>
-      {children}
+      {header}
+      <div
+        className={[
+          styles.textSlide,
+          styles.textReveal,
+          photoPosition === "left" ? styles.fromLeft : styles.fromRight,
+          revealed ? styles.revealed : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {children}
+      </div>
     </div>
   );
 

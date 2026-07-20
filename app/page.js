@@ -34,13 +34,15 @@ export default function Home() {
           <MatchHeightRow
             photo={Photo}
             photoProps={{ src: "/hero/profile.jpg", alt: "Jérôme Lin", priority: true }}
+            header={
+              <Reveal as="h1" duration={0.9} className={styles.title}>
+                Hi, I&apos;m{" "}
+                <Sparkles>
+                  <ShinyText>Jérôme Lin</ShinyText>
+                </Sparkles>
+              </Reveal>
+            }
           >
-            <Reveal as="h1" duration={0.9} className={styles.title}>
-              Hi, I&apos;m{" "}
-              <Sparkles>
-                <ShinyText>Jérôme Lin</ShinyText>
-              </Sparkles>
-            </Reveal>
             <p className={styles.subtitle}>
               Student in Computer Science Engineering at EPITA
             </p>
