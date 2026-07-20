@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Reveals an element once, the first time it scrolls into view. Returns
- * [ref, revealed]; pass a module-level constant as options so the observer
- * isn't re-created on every render.
+ * Tracks whether an element is in view so entrance animations can replay:
+ * revealed turns true once the element is `threshold` visible, and resets
+ * to false when it fully leaves the viewport. Returns [ref, revealed];
+ * pass a module-level constant as options so the observer isn't re-created
+ * on every render.
  */
 export default function useRevealOnScroll(options) {
   const ref = useRef(null);
@@ -15,12 +17,18 @@ export default function useRevealOnScroll(options) {
     const el = ref.current;
     if (!el) return undefined;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setRevealed(true);
-        observer.disconnect();
-      }
-    }, options);
+    const { threshold = 0, ...rest } = options ?? {};
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+          setRevealed(true);
+        } else if (!entry.isIntersecting) {
+          setRevealed(false);
+        }
+      },
+      // Observe both edges: `threshold` gates the reveal, 0 catches the exit
+      { ...rest, threshold: [0, threshold] }
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, [options]);
