@@ -1,4 +1,5 @@
 import Divider from "../components/Divider";
+import ParticleWindows from "../components/ParticleWindows";
 import ProjectCard from "../components/ProjectCard";
 import Reveal from "../components/Reveal";
 import ShinyText from "../components/ShinyText";
@@ -85,6 +86,7 @@ export default function Projects() {
         <Divider />
 
         <div className={pageStyles.grid}>
+          <ParticleWindows />
           {projects.map((project, i) => (
             <ProjectCard
               key={project.title}

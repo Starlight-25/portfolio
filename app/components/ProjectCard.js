@@ -18,6 +18,7 @@ export default function ProjectCard({ image, alt, title, href, priority = false,
   return (
     <article
       ref={ref}
+      data-particle-window=""
       className={[
         styles.card,
         styles.cardReveal,
