@@ -6,7 +6,7 @@ import styles from "./ParticleWindows.module.css";
 
 const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 const FIELD_DEPTH = 250;
-const PARALLAX = 160;
+const PARALLAX = 200;
 
 // Rounded-rect subpath for clip-path: path()
 const roundedRect = (x, y, w, h, r) => {
