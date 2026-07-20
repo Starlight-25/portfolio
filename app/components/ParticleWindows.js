@@ -7,6 +7,11 @@ import styles from "./ParticleWindows.module.css";
 const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 const FIELD_DEPTH = 250;
 const PARALLAX = 200;
+// Keep the drawing buffer under common mobile GPU renderbuffer limits
+const MAX_BUFFER_DIM = 8192;
+// Keep following card rects for this long after a window opens or closes,
+// so the clip tracks the cards' entrance transition
+const CLIP_FOLLOW_MS = 800;
 
 // Rounded-rect subpath for clip-path: path()
 const roundedRect = (x, y, w, h, r) => {
@@ -27,11 +32,11 @@ const roundedRect = (x, y, w, h, r) => {
 
 /**
  * One shared Three.js particle field filling its positioned parent, made
- * visible only through the sibling elements marked [data-particle-window]:
- * the canvas is clipped to their rounded rects, so every window looks into
- * the same continuous background. The field drifts slowly and follows the
- * mouse with a parallax; it pauses off-screen and renders a static frame
- * under prefers-reduced-motion.
+ * visible only through the sibling elements marked
+ * [data-particle-window="open"]: the canvas is clipped to their rounded
+ * rects, so every window looks into the same continuous background. The
+ * field drifts slowly and follows the mouse with a parallax; it pauses
+ * off-screen and renders a static frame under prefers-reduced-motion.
  */
 export default function ParticleWindows({
   color = "#1e40af",
@@ -46,27 +51,33 @@ export default function ParticleWindows({
     const parent = host?.offsetParent;
     if (!host || !parent) return undefined;
 
+    // getBoundingClientRect (not offsetLeft/Top) so the windows stay glued
+    // to the cards even mid-entrance, while their transform translates them
     const updateClip = () => {
+      const hostRect = host.getBoundingClientRect();
       const path = Array.from(
-        parent.querySelectorAll("[data-particle-window]")
+        parent.querySelectorAll('[data-particle-window="open"]')
       )
         .map((el) => {
+          const rect = el.getBoundingClientRect();
           const radius = parseFloat(getComputedStyle(el).borderRadius) || 0;
           return roundedRect(
-            el.offsetLeft,
-            el.offsetTop,
-            el.offsetWidth,
-            el.offsetHeight,
+            rect.left - hostRect.left,
+            rect.top - hostRect.top,
+            rect.width,
+            rect.height,
             radius
           );
         })
         .join(" ");
-      host.style.clipPath = path ? `path("${path}")` : "none";
+      // With no open window, hide the canvas entirely
+      host.style.clipPath = path ? `path("${path}")` : "inset(100%)";
     };
 
-    const reduceMotion = window.matchMedia(REDUCE_MOTION).matches;
+    const mql = window.matchMedia(REDUCE_MOTION);
+    let reduceMotion = mql.matches;
+
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -97,20 +108,6 @@ export default function ParticleWindows({
       scene.add(points);
     };
 
-    const resize = () => {
-      const w = host.clientWidth;
-      const h = host.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      // Camera distance where 1 world unit = 1 CSS pixel at z = 0
-      camera.position.z = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
-      camera.updateProjectionMatrix();
-      buildField(w, h);
-      updateClip();
-      if (reduceMotion) renderer.render(scene, camera);
-    };
-
     const mouse = { x: 0, y: 0 };
     const onMouseMove = (e) => {
       mouse.x = e.clientX / window.innerWidth - 0.5;
@@ -119,9 +116,15 @@ export default function ParticleWindows({
 
     let raf = 0;
     let running = false;
+    let clipFollowUntil = 0;
     const clock = new THREE.Clock();
+    // Own accumulated time with capped deltas: pauses (off-screen, hidden
+    // tab) don't make the drift phase jump on resume
+    let t = 0;
+
     const render = () => {
-      const t = clock.getElapsedTime();
+      t += Math.min(clock.getDelta(), 0.05);
+      if (performance.now() < clipFollowUntil) updateClip();
       if (points) {
         points.position.x = Math.cos(t * 0.2) * 6;
         points.position.y = Math.sin(t * 0.3) * 6;
@@ -133,29 +136,90 @@ export default function ParticleWindows({
       raf = requestAnimationFrame(render);
     };
 
-    // Only animate while the grid is on screen
-    const io = new IntersectionObserver(([entry]) => {
-      const shouldRun = entry.isIntersecting && !reduceMotion;
+    let intersecting = false;
+    const updateRunning = () => {
+      const shouldRun = intersecting && !reduceMotion;
       if (shouldRun && !running) {
         running = true;
+        clock.getDelta();
         raf = requestAnimationFrame(render);
       } else if (!shouldRun && running) {
         running = false;
         cancelAnimationFrame(raf);
       }
+    };
+
+    const onMotionChange = () => {
+      reduceMotion = mql.matches;
+      updateRunning();
+      if (reduceMotion) renderer.render(scene, camera);
+    };
+
+    let lastW = 0;
+    let lastH = 0;
+    let rebuildTimer = 0;
+    const resize = () => {
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      if (!w || !h || (w === lastW && h === lastH)) return;
+      lastW = w;
+      lastH = h;
+      // Cap the buffer under GPU limits: single-column grids get very tall
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2, MAX_BUFFER_DIM / Math.max(w, h))
+      );
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      // Camera distance where 1 world unit = 1 CSS pixel at z = 0; push the
+      // far plane past the whole field so tall grids don't clip everything
+      camera.position.z = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
+      camera.far = camera.position.z + FIELD_DEPTH + 100;
+      camera.updateProjectionMatrix();
+      updateClip();
+      // Rebuild once the resize settles instead of re-randomizing per tick
+      clearTimeout(rebuildTimer);
+      if (!points) {
+        buildField(w, h);
+        if (!running) renderer.render(scene, camera);
+      } else {
+        rebuildTimer = setTimeout(() => {
+          buildField(w, h);
+          if (!running) renderer.render(scene, camera);
+        }, 150);
+      }
+    };
+
+    // Only animate while the grid is on screen
+    const io = new IntersectionObserver(([entry]) => {
+      intersecting = entry.isIntersecting;
+      updateRunning();
     });
     const ro = new ResizeObserver(resize);
+    // Re-clip when cards reveal or hide, and follow their entrance slide
+    const mo = new MutationObserver(() => {
+      updateClip();
+      clipFollowUntil = performance.now() + CLIP_FOLLOW_MS;
+    });
 
     resize();
     io.observe(host);
     ro.observe(parent);
-    if (!reduceMotion) window.addEventListener("mousemove", onMouseMove);
+    mo.observe(parent, {
+      attributes: true,
+      attributeFilter: ["data-particle-window"],
+      subtree: true,
+    });
+    window.addEventListener("mousemove", onMouseMove);
+    mql.addEventListener("change", onMotionChange);
 
     return () => {
+      clearTimeout(rebuildTimer);
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      mo.disconnect();
       window.removeEventListener("mousemove", onMouseMove);
+      mql.removeEventListener("change", onMotionChange);
       if (points) {
         points.geometry.dispose();
         scene.remove(points);
