@@ -117,13 +117,14 @@ export default function ParticleWindows({
     let raf = 0;
     let running = false;
     let clipFollowUntil = 0;
-    const clock = new THREE.Clock();
-    // Own accumulated time with capped deltas: pauses (off-screen, hidden
-    // tab) don't make the drift phase jump on resume
+    // Own accumulated time from rAF timestamps with capped deltas: pauses
+    // (off-screen, hidden tab) don't make the drift phase jump on resume
     let t = 0;
+    let lastFrame = 0;
 
-    const render = () => {
-      t += Math.min(clock.getDelta(), 0.05);
+    const render = (now = performance.now()) => {
+      t += Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
       if (performance.now() < clipFollowUntil) updateClip();
       if (points) {
         points.position.x = Math.cos(t * 0.2) * 6;
@@ -141,7 +142,6 @@ export default function ParticleWindows({
       const shouldRun = intersecting && !reduceMotion;
       if (shouldRun && !running) {
         running = true;
-        clock.getDelta();
         raf = requestAnimationFrame(render);
       } else if (!shouldRun && running) {
         running = false;
