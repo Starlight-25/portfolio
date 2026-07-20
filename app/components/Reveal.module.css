@@ -11,6 +11,19 @@
   }
 }
 
+.reveal.fromCenter {
+  animation-name: revealCenter;
+}
+
+@keyframes revealCenter {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* Scroll-triggered variant: unveils when in view, replays on each return */
 .revealScroll {
   display: block;
@@ -18,8 +31,14 @@
   transition: clip-path 0.7s ease-out;
 }
 
+/* Hidden with the clip collapsed at the middle, opening toward both edges */
+.revealScroll.fromCenter {
+  clip-path: inset(0 50% 0 50%);
+}
+
+/* Settle slightly outside the box so outlines and shadows never get shaved */
 .revealScroll.revealed {
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(-24px);
 }
 
 @media (prefers-reduced-motion: reduce) {

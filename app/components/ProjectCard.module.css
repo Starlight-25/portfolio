@@ -76,89 +76,14 @@
   text-align: justify;
 }
 
+/* Shape and sizing only — the shiny surface comes from ShinyButton */
 .button {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: auto;
   padding: 9px 0;
-  border: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, #74b6ff 0%, #3f8efa 48%, #1d68f0 100%);
-  box-shadow:
-    inset 0 0 12px 1px rgba(255, 255, 255, 0.45),
-    inset 0 1px 1px rgba(255, 255, 255, 0.4),
-    0 0 22px rgba(56, 126, 255, 0.55);
-  color: #fff;
   font-size: 14px;
   font-weight: 600;
-  transition: box-shadow 0.45s ease;
-}
-
-/* Keep the label above the ripple and shimmer layers */
-.buttonLabel {
-  position: relative;
-  z-index: 1;
-}
-
-/* Hover ripple: the same gradient hue-shifted to green, revealed by a
-   circle growing from where the cursor entered the button */
-.button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #74ffb6 0%, #3ffa8e 48%, #1df068 100%);
-  clip-path: circle(0px at var(--ripple-x, 50%) var(--ripple-y, 50%));
-  transition: clip-path 0.45s ease-out;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .button:hover::before {
-    clip-path: circle(150% at var(--ripple-x, 50%) var(--ripple-y, 50%));
-  }
-
-  .button:hover {
-    box-shadow:
-      inset 0 0 12px 1px rgba(255, 255, 255, 0.45),
-      inset 0 1px 1px rgba(255, 255, 255, 0.4),
-      0 0 22px rgba(56, 255, 126, 0.55);
-  }
-}
-
-/* Light band sweeping across the button, with a pause between sweeps */
-.button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 70%
-  );
-  transform: translateX(-100%);
-  animation: buttonShimmer 2.8s ease-in-out infinite;
-}
-
-@keyframes buttonShimmer {
-  60% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button::after {
-    animation: none;
-  }
-
-  .button,
-  .button::before {
-    transition: none;
-  }
 }

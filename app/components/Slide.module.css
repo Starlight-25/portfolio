@@ -1,0 +1,55 @@
+/* Scroll-triggered: slides into place when in view, replays on return */
+.slideScroll {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slideScroll.fromLeft {
+  transform: translateX(-48px);
+}
+
+.slideScroll.fromRight {
+  transform: translateX(48px);
+}
+
+.slideScroll.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mount-time variant */
+.slide {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.slide.fromRight {
+  animation-name: slideInRight;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    animation: none;
+  }
+
+  .slideScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
