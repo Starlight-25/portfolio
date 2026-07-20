@@ -1,5 +1,6 @@
 import Image from "next/image";
 import NavLinks from "./NavLinks";
+import Pop from "./Pop";
 import Reveal from "./Reveal";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
@@ -19,13 +20,15 @@ export default function Navbar() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main navigation">
         <span className={styles.brand}>
-          <Image
-            className={styles.logo}
-            src="/logo.png"
-            alt=""
-            width={28}
-            height={28}
-          />
+          <Pop>
+            <Image
+              className={styles.logo}
+              src="/logo.png"
+              alt=""
+              width={28}
+              height={28}
+            />
+          </Pop>
           <Reveal className={styles.brandName}>
             <Sparkles>
               <ShinyText>Jérôme Lin</ShinyText>

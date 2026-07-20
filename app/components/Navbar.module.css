@@ -30,15 +30,8 @@
 }
 
 .logo {
+  display: block;
   border-radius: 6px;
-  animation: logoPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-}
-
-@keyframes logoPop {
-  from {
-    transform: scale(0);
-    opacity: 0;
-  }
 }
 
 .brandName {
@@ -46,7 +39,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo,
   .navItem {
     animation: none;
   }
