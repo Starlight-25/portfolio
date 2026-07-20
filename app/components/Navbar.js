@@ -1,5 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import NavLinks from "./NavLinks";
+import Pop from "./Pop";
+import Reveal from "./Reveal";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
 import styles from "./Navbar.module.css";
@@ -18,33 +20,22 @@ export default function Navbar() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main navigation">
         <span className={styles.brand}>
-          <Image
-            className={styles.logo}
-            src="/logo.png"
-            alt=""
-            width={28}
-            height={28}
-          />
-          <Sparkles>
-            <ShinyText>Jérôme Lin</ShinyText>
-          </Sparkles>
+          <Pop>
+            <Image
+              className={styles.logo}
+              src="/logo.png"
+              alt=""
+              width={28}
+              height={28}
+            />
+          </Pop>
+          <Reveal className={styles.brandName}>
+            <Sparkles>
+              <ShinyText>Jérôme Lin</ShinyText>
+            </Sparkles>
+          </Reveal>
         </span>
-        <ul className={styles.links}>
-          {links.map((link) =>
-            link.href ? (
-              <li key={link.label}>
-                <Link href={link.href} className={styles.link}>
-                  {link.label}
-                </Link>
-              </li>
-            ) : (
-              <li key={link.label}>
-                {/* Not wired up yet */}
-                <span className={styles.link}>{link.label}</span>
-              </li>
-            )
-          )}
-        </ul>
+        <NavLinks links={links} />
       </nav>
     </header>
   );

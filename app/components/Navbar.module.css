@@ -30,31 +30,159 @@
 }
 
 .logo {
+  display: block;
   border-radius: 6px;
 }
 
+.brandName {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem {
+    animation: none;
+  }
+}
+
 .links {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 28px;
   list-style: none;
 }
 
+/* Apple-style liquid glass pill, slides between hovered links */
+.glass {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.3),
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(255, 255, 255, 0.16)
+    ),
+    rgba(110, 110, 120, 0.12);
+  -webkit-backdrop-filter: blur(4px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(4px) saturate(180%) brightness(1.08);
+  box-shadow:
+    inset 0 0 10px 1px rgba(255, 255, 255, 0.45),
+    inset 0 1px 3px rgba(255, 255, 255, 0.75),
+    inset 0 -6px 10px -6px rgba(0, 0, 0, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* Specular glints where light enters (top) and exits (bottom) the lens */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      60% 45% at 50% 0%,
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      50% 40% at 50% 100%,
+      rgba(255, 255, 255, 0.35),
+      rgba(255, 255, 255, 0) 70%
+    );
+}
+
+/* Lens rim: bright glints on the top and bottom edges, clear sides */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0.12) 35%,
+    rgba(255, 255, 255, 0.05) 65%,
+    rgba(255, 255, 255, 0.85)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@media (hover: none) {
+  .glass {
+    display: none;
+  }
+}
+
 .link {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: -8px -12px;
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 500;
-  color: #555;
+  color: #000;
   cursor: default;
-  transition: color 0.2s;
+  transition: color 0.2s, transform 0.15s ease;
 }
 
 a.link {
   cursor: pointer;
 }
 
+/* Entrance: nav links drop in one after the other */
+.navItem {
+  animation: navItemDrop 0.9s ease backwards;
+}
+
+@keyframes navItemDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+/* Neon indicator for the active page: inflates like a bubble on page load
+   (via SlidingPill appearScale={0}), then slides on navigation */
+.neon {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 3px 14px rgba(29, 78, 216, 0.3);
+}
+
+.neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(170, 195, 255, 0.5),
+    rgba(90, 125, 255, 0.15) 45%,
+    rgba(80, 120, 255, 0.95)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .link:hover {
-    color: var(--foreground);
+  a.link:active {
+    transform: scale(0.96);
   }
 }
 
@@ -77,6 +205,8 @@ a.link {
   }
 
   .link {
+    padding: 6px 8px;
+    margin: -6px -8px;
     font-size: 14px;
   }
 }

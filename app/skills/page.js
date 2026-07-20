@@ -1,4 +1,6 @@
 import Divider from "../components/Divider";
+import Pop from "../components/Pop";
+import Reveal from "../components/Reveal";
 import ShinyText from "../components/ShinyText";
 import SkillChip from "../components/SkillChip";
 import Sparkles from "../components/Sparkles";
@@ -57,12 +59,14 @@ const softSkills = [
 function SkillGroup({ label, items }) {
   return (
     <div className={pageStyles.group}>
-      <h3 className={pageStyles.groupTitle}>{label}</h3>
+      <Reveal as="h3" whenVisible stagger={0.05} className={pageStyles.groupTitle}>
+        {label}
+      </Reveal>
       <div className={pageStyles.chips}>
         {items.map((item) => (
-          <SkillChip key={item.name} icon={item.icon}>
-            {item.name}
-          </SkillChip>
+          <Pop key={item.name} whenVisible stagger={0.05}>
+            <SkillChip icon={item.icon}>{item.name}</SkillChip>
+          </Pop>
         ))}
       </div>
     </div>
@@ -74,21 +78,23 @@ export default function Skills() {
     <div className={styles.page}>
       <main className={styles.main}>
         <div className={pageStyles.header}>
-          <h1 className={styles.title}>
+          <Reveal as="h1" duration={0.9} className={styles.title}>
             <Sparkles>
               <ShinyText>Skills</ShinyText>
             </Sparkles>
-          </h1>
-          <p className={styles.subtitle}>
+          </Reveal>
+          <Reveal as="p" duration={0.9} delay={0.3} className={styles.subtitle}>
             The languages, tools, and abilities I rely on to bring projects
             to life, on both the technical and human side.
-          </p>
+          </Reveal>
         </div>
 
         <Divider />
 
         <section className={pageStyles.section}>
-          <h2 className={styles.sectionTitle}>Hard Skills</h2>
+          <Reveal as="h2" whenVisible className={styles.sectionTitle}>
+            Hard Skills
+          </Reveal>
           <SkillGroup label="Languages" items={languages} />
           <SkillGroup label="Software" items={software} />
           <SkillGroup label="Operating System" items={operatingSystems} />
@@ -97,11 +103,16 @@ export default function Skills() {
         <Divider />
 
         <section className={pageStyles.section}>
-          <h2 className={styles.sectionTitle}>Soft Skills</h2>
+          <Reveal as="h2" whenVisible className={styles.sectionTitle}>
+            Soft Skills
+          </Reveal>
           <ul className={pageStyles.softSkillsList}>
             {softSkills.map((skill) => (
               <li key={skill} className={pageStyles.softSkillsItem}>
-                {skill}
+                <Pop whenVisible stagger={0.05} className={pageStyles.softSkillsDot} />
+                <Reveal whenVisible stagger={0.05} className={pageStyles.softSkillsText}>
+                  {skill}
+                </Reveal>
               </li>
             ))}
           </ul>

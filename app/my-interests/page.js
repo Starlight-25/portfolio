@@ -1,5 +1,6 @@
 import Divider from "../components/Divider";
 import MatchHeightRow from "../components/MatchHeightRow";
+import Reveal from "../components/Reveal";
 import ShinyText from "../components/ShinyText";
 import Slideshow from "../components/Slideshow";
 import Sparkles from "../components/Sparkles";
@@ -66,15 +67,15 @@ export default function MyInterests() {
     <div className={styles.page}>
       <main className={styles.main}>
         <div className={entryStyles.header}>
-          <h1 className={styles.title}>
+          <Reveal as="h1" duration={0.9} className={styles.title}>
             <Sparkles>
               <ShinyText>My Interests</ShinyText>
             </Sparkles>
-          </h1>
-          <p className={styles.subtitle}>
+          </Reveal>
+          <Reveal as="p" duration={0.9} delay={0.3} className={styles.subtitle}>
             A glimpse into what sparks my creativity and keeps me motivated
             both inside and outside of work.
-          </p>
+          </Reveal>
         </div>
 
         <Divider className={entryStyles.headerDivider} />

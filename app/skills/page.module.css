@@ -51,8 +51,7 @@
   color: var(--text-secondary);
 }
 
-.softSkillsItem::before {
-  content: "";
+.softSkillsDot {
   position: absolute;
   left: 0;
   top: 11px;
@@ -60,6 +59,10 @@
   height: 6px;
   border-radius: 50%;
   background-color: var(--text-primary);
+}
+
+.softSkillsText {
+  display: block;
 }
 
 @media (max-width: 600px) {

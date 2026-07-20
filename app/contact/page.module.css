@@ -22,21 +22,18 @@
   width: 100%;
 }
 
+/* Shape and layout only — the shiny surface comes from ShinyButton */
 .card {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  border: 1px solid #e0e0e0;
   border-radius: 16px;
-  background-color: #fafafa;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.45s ease;
 }
 
 .card:hover {
-  border-color: #c0c0c0;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .cardIcon {
@@ -62,12 +59,12 @@
 .cardLabel {
   font-size: 15px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #fff;
 }
 
 .cardSub {
   font-size: 13px;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -97,7 +94,7 @@
 .textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #a8a8a8;
   border-radius: 12px;
   background-color: #fff;
   font-family: inherit;
@@ -114,7 +111,7 @@
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #999;
+  border-color: #1d68f0;
 }
 
 .textarea {
@@ -122,24 +119,25 @@
   min-height: 120px;
 }
 
+/* Shrink-wrap the pop wrapper so the button scales from its own center */
+.submitPop {
+  align-self: flex-start;
+}
+
+/* Shape and layout only — the shiny surface comes from ShinyButton */
 .submit {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   align-self: flex-start;
   padding: 10px 20px;
-  border: 1px solid #e0e0e0;
   border-radius: 999px;
-  background-color: #fafafa;
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.45s ease;
 }
 
 .submit:hover:not(:disabled) {
-  border-color: #c0c0c0;
   transform: translateY(-1px);
 }
 
@@ -175,7 +173,13 @@
   border-radius: 16px;
   overflow: hidden;
   background-color: #fafafa;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  /* Includes the Slide entrance properties: a lone border/box-shadow list
+     would override .slideScroll's transition and make the slide snap */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cvPreview:hover {
@@ -233,22 +237,19 @@
   color: #ccc;
 }
 
+/* Shape and layout only — the shiny surface comes from ShinyButton */
 .cvButton {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  border: 1px solid #e0e0e0;
   border-radius: 999px;
-  background-color: #fafafa;
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.45s ease;
 }
 
 .cvButton:hover {
-  border-color: #c0c0c0;
   transform: translateY(-1px);
 }
 

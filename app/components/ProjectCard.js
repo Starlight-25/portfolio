@@ -1,9 +1,27 @@
+"use client";
+
 import Image from "next/image";
+import ShinyButton from "./ShinyButton";
+import useRevealOnScroll from "./useRevealOnScroll";
 import styles from "./ProjectCard.module.css";
 
+const REVEAL_OPTIONS = { threshold: 0.15 };
+
 export default function ProjectCard({ image, alt, title, href, priority = false, children }) {
+  const [ref, revealed, from] = useRevealOnScroll(REVEAL_OPTIONS);
   return (
-    <article className={styles.card}>
+    <article
+      ref={ref}
+      data-particle-window={revealed ? "open" : "closed"}
+      className={[
+        styles.card,
+        styles.cardReveal,
+        from === "above" ? styles.fromAbove : styles.fromBelow,
+        revealed ? styles.revealed : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className={styles.imageWrapper}>
         <Image
           src={image}
@@ -17,9 +35,15 @@ export default function ProjectCard({ image, alt, title, href, priority = false,
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{children}</p>
       {href && (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={styles.button}>
+        <ShinyButton
+          as="a"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.button}
+        >
           See more
-        </a>
+        </ShinyButton>
       )}
     </article>
   );

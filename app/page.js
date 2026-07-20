@@ -1,6 +1,7 @@
 import Divider from "./components/Divider";
 import MatchHeightRow from "./components/MatchHeightRow";
 import Photo from "./components/Photo";
+import Reveal from "./components/Reveal";
 import ShinyText from "./components/ShinyText";
 import Slideshow from "./components/Slideshow";
 import Sparkles from "./components/Sparkles";
@@ -33,13 +34,15 @@ export default function Home() {
           <MatchHeightRow
             photo={Photo}
             photoProps={{ src: "/hero/profile.jpg", alt: "Jérôme Lin", priority: true }}
+            header={
+              <Reveal as="h1" duration={0.9} className={styles.title}>
+                Hi, I&apos;m{" "}
+                <Sparkles>
+                  <ShinyText>Jérôme Lin</ShinyText>
+                </Sparkles>
+              </Reveal>
+            }
           >
-            <h1 className={styles.title}>
-              Hi, I&apos;m{" "}
-              <Sparkles>
-                <ShinyText>Jérôme Lin</ShinyText>
-              </Sparkles>
-            </h1>
             <p className={styles.subtitle}>
               Student in Computer Science Engineering at EPITA
             </p>
