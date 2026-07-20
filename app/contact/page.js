@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Divider from "../components/Divider";
+import Reveal from "../components/Reveal";
 import ShinyText from "../components/ShinyText";
 import Sparkles from "../components/Sparkles";
 import styles from "../page.module.css";
@@ -62,12 +63,14 @@ export default function Contact() {
     <div className={styles.page}>
       <main className={styles.main}>
         <div className={pageStyles.header}>
-          <h1 className={styles.title}>
+          <Reveal as="h1" duration={0.9} className={styles.title}>
             <Sparkles>
               <ShinyText>Contact</ShinyText>
             </Sparkles>
-          </h1>
-          <p className={styles.subtitle}>Let&apos;s get in touch</p>
+          </Reveal>
+          <Reveal as="p" duration={0.9} delay={0.3} className={styles.subtitle}>
+            Let&apos;s get in touch
+          </Reveal>
         </div>
 
         <Divider />

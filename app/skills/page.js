@@ -1,4 +1,5 @@
 import Divider from "../components/Divider";
+import Reveal from "../components/Reveal";
 import ShinyText from "../components/ShinyText";
 import SkillChip from "../components/SkillChip";
 import Sparkles from "../components/Sparkles";
@@ -74,15 +75,15 @@ export default function Skills() {
     <div className={styles.page}>
       <main className={styles.main}>
         <div className={pageStyles.header}>
-          <h1 className={styles.title}>
+          <Reveal as="h1" duration={0.9} className={styles.title}>
             <Sparkles>
               <ShinyText>Skills</ShinyText>
             </Sparkles>
-          </h1>
-          <p className={styles.subtitle}>
+          </Reveal>
+          <Reveal as="p" duration={0.9} delay={0.3} className={styles.subtitle}>
             The languages, tools, and abilities I rely on to bring projects
             to life, on both the technical and human side.
-          </p>
+          </Reveal>
         </div>
 
         <Divider />
