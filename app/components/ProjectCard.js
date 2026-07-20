@@ -6,6 +6,13 @@ import styles from "./ProjectCard.module.css";
 
 const REVEAL_OPTIONS = { threshold: 0.15 };
 
+// Anchor the hover ripple where the cursor enters (and leaves) the button
+const setRippleOrigin = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--ripple-x", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--ripple-y", `${e.clientY - rect.top}px`);
+};
+
 export default function ProjectCard({ image, alt, title, href, priority = false, children }) {
   const [ref, revealed, from] = useRevealOnScroll(REVEAL_OPTIONS);
   return (
@@ -33,8 +40,15 @@ export default function ProjectCard({ image, alt, title, href, priority = false,
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{children}</p>
       {href && (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={styles.button}>
-          See more
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.button}
+          onMouseEnter={setRippleOrigin}
+          onMouseLeave={setRippleOrigin}
+        >
+          <span className={styles.buttonLabel}>See more</span>
         </a>
       )}
     </article>
