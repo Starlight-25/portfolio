@@ -1,5 +1,6 @@
 import Image from "next/image";
 import NavLinks from "./NavLinks";
+import Reveal from "./Reveal";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
 import styles from "./Navbar.module.css";
@@ -25,11 +26,11 @@ export default function Navbar() {
             width={28}
             height={28}
           />
-          <span className={styles.brandName}>
+          <Reveal className={styles.brandName}>
             <Sparkles>
               <ShinyText>Jérôme Lin</ShinyText>
             </Sparkles>
-          </span>
+          </Reveal>
         </span>
         <NavLinks links={links} />
       </nav>
