@@ -59,12 +59,12 @@ const softSkills = [
 function SkillGroup({ label, items }) {
   return (
     <div className={pageStyles.group}>
-      <Reveal as="h3" whenVisible className={pageStyles.groupTitle}>
+      <Reveal as="h3" whenVisible stagger={0.05} className={pageStyles.groupTitle}>
         {label}
       </Reveal>
       <div className={pageStyles.chips}>
-        {items.map((item, i) => (
-          <Pop key={item.name} whenVisible delay={i * 0.05}>
+        {items.map((item) => (
+          <Pop key={item.name} whenVisible stagger={0.05}>
             <SkillChip icon={item.icon}>{item.name}</SkillChip>
           </Pop>
         ))}

@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import useRevealOnScroll from "./useRevealOnScroll";
+import useRevealWave from "./useRevealWave";
 import styles from "./Reveal.module.css";
 
 const SCROLL_OPTIONS = { threshold: 0.5 };
@@ -17,10 +19,13 @@ export default function Reveal({
   duration = 0.7,
   delay = 0,
   whenVisible = false,
+  stagger = 0,
   className = "",
   children,
 }) {
   const [ref, revealed] = useRevealOnScroll(SCROLL_OPTIONS);
+  const innerRef = useRef(null);
+  useRevealWave(innerRef, revealed, whenVisible ? stagger : 0);
 
   if (whenVisible) {
     // The clip lives on an inner wrapper: Chromium applies a target's own
@@ -29,6 +34,7 @@ export default function Reveal({
     return (
       <Tag ref={ref} className={className}>
         <span
+          ref={innerRef}
           className={`${styles.revealScroll} ${revealed ? styles.revealed : ""}`.trim()}
           style={{ transitionDuration: `${duration}s`, transitionDelay: `${delay}s` }}
         >

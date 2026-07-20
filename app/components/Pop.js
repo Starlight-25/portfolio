@@ -1,6 +1,7 @@
 "use client";
 
 import useRevealOnScroll from "./useRevealOnScroll";
+import useRevealWave from "./useRevealWave";
 import styles from "./Pop.module.css";
 
 const SCROLL_OPTIONS = { threshold: 0.4 };
@@ -9,18 +10,20 @@ const SCROLL_OPTIONS = { threshold: 0.4 };
  * Pops its content in with the springy scale used by the navbar logo.
  * Renders the element given by `as` (default span). By default the pop
  * plays once on mount; with `whenVisible` it plays when the element
- * scrolls into view and replays on every return. Stagger a list by
- * passing increasing `delay` values.
+ * scrolls into view and replays on every return. Pass `stagger` (seconds)
+ * to chain simultaneous reveals into one wave in DOM order.
  */
 export default function Pop({
   as: Tag = "span",
   duration = 0.55,
   delay = 0,
   whenVisible = false,
+  stagger = 0,
   className = "",
   children,
 }) {
   const [ref, revealed] = useRevealOnScroll(SCROLL_OPTIONS);
+  useRevealWave(ref, revealed, whenVisible ? stagger : 0);
 
   if (whenVisible) {
     return (
