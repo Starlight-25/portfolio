@@ -1,7 +1,21 @@
+/* Entrance: the bar grows from the center outward on first scroll into view */
 .divider {
   width: 100%;
   height: 3px;
   border: none;
   background-color: #000;
   border-radius: 999px;
+  transform: scaleX(0);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revealed {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divider {
+    transition: none;
+    transform: none;
+  }
 }
