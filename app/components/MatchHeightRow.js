@@ -18,7 +18,9 @@ export default function MatchHeightRow({
 }) {
   const rowRef = useRef(null);
   const textRef = useRef(null);
+  const photoRef = useRef(null);
   const [size, setSize] = useState(DEFAULT_SIZE);
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const rowEl = rowRef.current;
@@ -47,7 +49,38 @@ export default function MatchHeightRow({
     };
   }, []);
 
-  const photoEl = <PhotoComponent {...photoProps} size={size} />;
+  // Reveal the photo once, the first time it scrolls into view
+  useEffect(() => {
+    const photoEl = photoRef.current;
+    if (!photoEl) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(photoEl);
+    return () => observer.disconnect();
+  }, []);
+
+  const photoEl = (
+    <div
+      ref={photoRef}
+      className={[
+        styles.photoReveal,
+        photoPosition === "left" ? styles.fromLeft : styles.fromRight,
+        revealed ? styles.revealed : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <PhotoComponent {...photoProps} size={size} />
+    </div>
+  );
   const textEl = (
     <div ref={textRef} className={styles.text}>
       {children}

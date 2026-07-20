@@ -15,6 +15,36 @@
   min-width: 0;
 }
 
+/* Entrance: the photo slides in from its side of the row on first scroll
+   into view, with a soft ease-out and a fade */
+.photoReveal {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fromRight {
+  transform: translateX(48px);
+}
+
+.fromLeft {
+  transform: translateX(-48px);
+}
+
+.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoReveal {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @media (max-width: 600px) {
   .row {
     flex-direction: column;
