@@ -4,6 +4,7 @@ import Pop from "./Pop";
 import Reveal from "./Reveal";
 import ShinyText from "./ShinyText";
 import Sparkles from "./Sparkles";
+import ThemeToggle from "./ThemeToggle";
 import styles from "./Navbar.module.css";
 
 const links = [
@@ -37,6 +38,9 @@ export default function Navbar() {
           </Reveal>
         </span>
         <NavLinks links={links} />
+        <div className={styles.actions}>
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   );

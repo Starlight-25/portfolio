@@ -5,9 +5,9 @@
   right: 0;
   z-index: 100;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: var(--nav-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid var(--border);
 }
 
 .nav {
@@ -36,6 +36,13 @@
 
 .brandName {
   display: inline-block;
+}
+
+/* Right grid column (was empty): holds the theme toggle, pinned to the end */
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -129,7 +136,7 @@
   border-radius: 999px;
   font-size: 15px;
   font-weight: 500;
-  color: #000;
+  color: var(--foreground);
   cursor: default;
   transition: color 0.2s, transform 0.15s ease;
 }
@@ -196,6 +203,15 @@ a.link {
 
   .brand {
     justify-self: center;
+  }
+
+  /* Nav stacks and centers on mobile — pin the toggle to the top-right corner
+     of the fixed header so it stays "top right" as the user asked. */
+  .actions {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    justify-self: auto;
   }
 
   .links {

@@ -5,11 +5,11 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border: 2px solid #cfcfcf;
+  border: 2px solid var(--border-strong);
   border-radius: 20px;
   /* Transparent so the shared particle field shows through the card */
   background-color: transparent;
-  box-shadow: 0 0 28px 2px rgba(29, 78, 216, 0.35);
+  box-shadow: 0 0 28px 2px var(--accent-glow);
 }
 
 /* Entrance: the card fades in toward the direction of travel — rising when
@@ -48,7 +48,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 16px;
   overflow: hidden;
-  background-color: #fafafa;
+  background-color: var(--surface-2);
 }
 
 .image {

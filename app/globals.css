@@ -1,6 +1,81 @@
+/* ==========================================================================
+   Theme tokens
+   Light is the default (:root). Dark applies when <html data-theme="dark">.
+   A no-flash script in layout.js sets data-theme before first paint from
+   localStorage, falling back to the OS preference. The prefers-color-scheme
+   block below is a JS-off fallback: it only kicks in when no explicit choice
+   has been written to the html element yet.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #ffffff; /* page + main content backdrop */
+  --surface: #ffffff; /* raised cards and panels */
+  --surface-2: #fafafa; /* insets: image wells, CV preview */
+
+  --foreground: #171717; /* base body text */
+  --text-primary: #000000; /* headings and strong text */
+  --text-secondary: #666666; /* secondary / muted text */
+
+  --border: #e6e6e6; /* hairline borders */
+  --border-strong: #cccccc; /* stronger borders, inputs, dots */
+
+  --nav-bg: rgba(255, 255, 255, 0.8); /* frosted navbar background */
+
+  --accent: #1d4ed8; /* primary accent (blue) */
+  --accent-glow: rgba(29, 78, 216, 0.35); /* card / photo glow */
+
+  --success: #137333;
+  --error: #c5221f;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0b0d12;
+  --surface: #15181e;
+  --surface-2: #0f1218;
+
+  --foreground: #ededed;
+  --text-primary: #f3f4f6;
+  --text-secondary: #a1a7b0;
+
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --nav-bg: rgba(11, 13, 18, 0.72);
+
+  --accent: #6ea8ff;
+  --accent-glow: rgba(80, 130, 255, 0.32);
+
+  --success: #4ade80;
+  --error: #f87171;
+}
+
+/* JS-off fallback: follow the OS when no explicit choice has been made */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --background: #0b0d12;
+    --surface: #15181e;
+    --surface-2: #0f1218;
+
+    --foreground: #ededed;
+    --text-primary: #f3f4f6;
+    --text-secondary: #a1a7b0;
+
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.22);
+
+    --nav-bg: rgba(11, 13, 18, 0.72);
+
+    --accent: #6ea8ff;
+    --accent-glow: rgba(80, 130, 255, 0.32);
+
+    --success: #4ade80;
+    --error: #f87171;
+  }
 }
 
 html {
@@ -22,6 +97,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Gentle cross-fade when the theme flips */
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 * {
@@ -33,4 +110,10 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
