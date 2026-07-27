@@ -47,7 +47,10 @@
   --nav-bg: rgba(11, 13, 18, 0.72);
 
   --accent: #6ea8ff;
-  --accent-glow: rgba(80, 130, 255, 0.32);
+  /* Pitched at --accent's own brightness and lifted to 0.45: a shadow composes
+     over the backdrop rather than adding light, so on near-black it needs more
+     alpha than on white to read as an equally strong halo */
+  --accent-glow: rgba(110, 168, 255, 0.45);
   /* White rather than the accent: on the near-black backdrop a blue field
      muddies into the background, where white reads as starfield */
   --particle: #ffffff;
@@ -75,7 +78,7 @@
     --nav-bg: rgba(11, 13, 18, 0.72);
 
     --accent: #6ea8ff;
-    --accent-glow: rgba(80, 130, 255, 0.32);
+    --accent-glow: rgba(110, 168, 255, 0.45);
     --particle: #ffffff;
 
     --success: #4ade80;
