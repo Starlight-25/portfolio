@@ -38,11 +38,24 @@
 
 .star {
   position: absolute;
-  /* Placed by its centre, so the lattice maths stays about positions */
-  transform: translate(-50%, -50%);
+  /* Placed by its centre, so the lattice maths stays about positions.
+     --ax/--ay/--tilt come from Monogram.js: an in-plane rotation axis and a
+     lean angle that tip the star's face toward the cursor — depth only, never
+     in-plane spin or displacement. perspective() is per-star so every star
+     foreshortens around its own centre. The easing lives here so JS only
+     ever writes targets, never tweens. */
+  transform: translate(-50%, -50%) perspective(600px)
+    rotate3d(var(--ax, 1), var(--ay, 0), 0, var(--tilt, 0deg));
+  transition: transform 0.5s ease;
   background-image: url("/star-light.png");
   background-size: contain;
   background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    transition: none;
+  }
 }
 
 /* The dark star's body is baked to match --background, so only its rim shows */
