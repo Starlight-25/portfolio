@@ -234,10 +234,6 @@
   color: var(--text-secondary);
 }
 
-.dot {
-  color: var(--border-strong);
-}
-
 /* Shape and layout only — the shiny surface comes from ShinyButton */
 .cvButton {
   display: inline-flex;
