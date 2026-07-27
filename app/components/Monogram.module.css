@@ -1,0 +1,75 @@
+.host {
+  position: absolute;
+  inset: 0;
+  /* Negative so the field sits above <body>'s background colour but under
+     every in-flow element. This only works because body carries z-index: 0 —
+     without that stacking context the field would drop behind the page's own
+     background and vanish. */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fade the monogram out behind the content column, full strength in the
+     gutters. The stops are keyed off the column's own half-width (550px, from
+     .main's 1100px max-width) rather than percentages: a percentage cannot
+     track a fixed-width column, so on a 1440px viewport the clear band would
+     stop well inside the column and leave the pattern showing behind the first
+     lines of text. Below 1100px the offsets go negative, the whole mask reads
+     transparent, and the monogram simply steps aside — which is right, since
+     there are no gutters left to live in. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - 670px),
+    transparent calc(50% - 550px),
+    transparent calc(50% + 550px),
+    #000 calc(50% + 670px),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - 670px),
+    transparent calc(50% - 550px),
+    transparent calc(50% + 550px),
+    #000 calc(50% + 670px),
+    #000 100%
+  );
+}
+
+.star {
+  position: absolute;
+  /* Placed by its centre, so the lattice maths stays about positions.
+     --ax/--ay/--tilt come from Monogram.js: an in-plane rotation axis and a
+     lean angle that tip the star's face toward the cursor — depth only, never
+     in-plane spin or displacement. perspective() is per-star so every star
+     foreshortens around its own centre. The easing lives here so JS only
+     ever writes targets, never tweens. */
+  transform: translate(-50%, -50%) perspective(600px)
+    rotate3d(var(--ax, 1), var(--ay, 0), 0, var(--tilt, 0deg));
+  /* The target retargets every mousemove frame, so `ease`'s slow start would
+     replay on every leg and compound into a mushy lag. ease-out starts at
+     full speed and only settles at the end — same curve family as the card
+     reveal in ProjectCard.module.css, shortened since this chases a moving
+     target rather than playing once. */
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  background-image: url("/star-light.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    transition: none;
+  }
+}
+
+/* The dark star's body is baked to match --background, so only its rim shows */
+:root[data-theme="dark"] .star {
+  background-image: url("/star-dark.png");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .star {
+    background-image: url("/star-dark.png");
+  }
+}

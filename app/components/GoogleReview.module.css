@@ -4,9 +4,9 @@
   max-width: 480px;
   margin-top: 8px;
   padding: 20px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background-color: #fff;
+  background-color: var(--surface);
   text-decoration: none;
   color: inherit;
   transition: box-shadow 0.2s, border-color 0.2s;
@@ -15,7 +15,7 @@
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    border-color: #d0d0d0;
+    border-color: var(--border-strong);
   }
 }
 
@@ -42,7 +42,7 @@
 .name {
   font-size: 15px;
   font-weight: 600;
-  color: #1f1f1f;
+  color: var(--text-primary);
 }
 
 .stars {
@@ -57,13 +57,13 @@
 }
 
 .starEmpty {
-  color: #dadce0;
+  color: var(--border-strong);
 }
 
 .time {
   margin-left: 6px;
   font-size: 12px;
-  color: #70757a;
+  color: var(--text-secondary);
 }
 
 .googleLogo {
@@ -75,7 +75,7 @@
 .text {
   font-size: 14px;
   line-height: 22px;
-  color: #3c4043;
+  color: var(--text-secondary);
   text-align: left;
 }
 
@@ -83,5 +83,5 @@
   display: block;
   margin-top: 10px;
   font-size: 12px;
-  color: #70757a;
+  color: var(--text-secondary);
 }

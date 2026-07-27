@@ -1,16 +1,12 @@
 .page {
-  --background: #fff;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  /* Deliberately no background-color. The monogram is a body-level layer at
+     z-index -1, so any opaque background here would hide it; body already
+     paints --background underneath. */
 }
 
 .main {
@@ -21,7 +17,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 80px;
-  background-color: var(--foreground);
+  /* Deliberately no background-color: it used to repeat .page's own
+     --background, so dropping it changes nothing visually but lets the
+     monogram run behind the content column instead of stopping at it */
   padding: 120px 32px;
 }
 
