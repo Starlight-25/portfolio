@@ -3,7 +3,7 @@
 ## 📖 Introduction
 I'm Starlight, an engineering student at EPITA. This portfolio brings together the projects I've worked on throughout my studies, along with my technical skills and background. It was built with React and is designed to give a concrete overview of my work.
 
-🔗 **Live site:** [your-portfolio-url.com](https://your-portfolio-url.com)
+🔗 **Live site:** [jerome-lin.vercel.app](https://jerome-lin.vercel.app)
 
 ## 🛠️ Usage
 To run the project locally:
