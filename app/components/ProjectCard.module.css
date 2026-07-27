@@ -5,20 +5,38 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border: 2px solid var(--border-strong);
   border-radius: 20px;
   /* Transparent so the shared particle field shows through the card */
   background-color: transparent;
-  box-shadow: 0 0 28px 2px var(--accent-glow);
+  /* Edge and halo speak the same language: the ring is mixed from --accent
+     rather than set in neutral grey, so it rebalances itself in both themes
+     off the one token. Inset rather than a `border` so it costs no room in
+     the box and stays crisp on HiDPI. */
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent),
+    0 0 28px 2px var(--accent-glow);
+  /* Entrance and hover share one shorthand — a second `transition` further
+     down the file would replace this one rather than extend it */
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+
+/* Guarded like the site's other hover states — on touch `:hover` sticks after
+   the tap and the card would stay lit until something else is tapped */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent),
+      0 0 36px 4px var(--accent-glow);
+  }
 }
 
 /* Entrance: the card fades in toward the direction of travel — rising when
    discovered scrolling down, descending when discovered scrolling up */
 .cardReveal {
   opacity: 0;
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fromBelow {
@@ -35,8 +53,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Drop the entrance, keep the hover fade — a shadow crossfade isn't motion */
+  .card {
+    transition: box-shadow 0.3s ease;
+  }
+
   .cardReveal {
-    transition: none;
     transform: none;
     opacity: 1;
   }
