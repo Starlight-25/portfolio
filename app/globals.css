@@ -24,6 +24,7 @@
 
   --accent: #1d4ed8; /* primary accent (blue) */
   --accent-glow: rgba(29, 78, 216, 0.35); /* card / photo glow */
+  --particle: #1e40af; /* three.js particle field behind the project cards */
 
   --success: #137333;
   --error: #c5221f;
@@ -47,6 +48,9 @@
 
   --accent: #6ea8ff;
   --accent-glow: rgba(80, 130, 255, 0.32);
+  /* White rather than the accent: on the near-black backdrop a blue field
+     muddies into the background, where white reads as starfield */
+  --particle: #ffffff;
 
   --success: #4ade80;
   --error: #f87171;
@@ -72,6 +76,7 @@
 
     --accent: #6ea8ff;
     --accent-glow: rgba(80, 130, 255, 0.32);
+    --particle: #ffffff;
 
     --success: #4ade80;
     --error: #f87171;

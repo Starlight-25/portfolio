@@ -5,6 +5,9 @@ import * as THREE from "three";
 import styles from "./ParticleWindows.module.css";
 
 const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
+const DARK_SCHEME = "(prefers-color-scheme: dark)";
+// Only reached if the --particle token is missing from the stylesheet
+const FALLBACK_COLOR = "#1e40af";
 const FIELD_DEPTH = 250;
 const PARALLAX = 200;
 // Keep the drawing buffer under common mobile GPU renderbuffer limits
@@ -37,9 +40,12 @@ const roundedRect = (x, y, w, h, r) => {
  * rects, so every window looks into the same continuous background. The
  * field drifts slowly and follows the mouse with a parallax; it pauses
  * off-screen and renders a static frame under prefers-reduced-motion.
+ *
+ * The particle colour tracks the theme through the --particle token unless a
+ * `color` prop overrides it.
  */
 export default function ParticleWindows({
-  color = "#1e40af",
+  color,
   particleCount = 2400,
   particleSize = 5,
   className = "",
@@ -77,13 +83,23 @@ export default function ParticleWindows({
     const mql = window.matchMedia(REDUCE_MOTION);
     let reduceMotion = mql.matches;
 
+    // Reading the computed token picks up whichever rule won, so the
+    // prefers-color-scheme fallback resolves the same as an explicit
+    // data-theme without duplicating that precedence here
+    const readColor = () =>
+      color ||
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--particle")
+        .trim() ||
+      FALLBACK_COLOR;
+
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, 1, 1, 5000);
     const material = new THREE.PointsMaterial({
-      color,
+      color: readColor(),
       size: particleSize,
       transparent: true,
       opacity: 1,
@@ -201,6 +217,17 @@ export default function ParticleWindows({
       clipFollowUntil = performance.now() + CLIP_FOLLOW_MS;
     });
 
+    // A theme flip only changes the material colour, so repaint in place —
+    // rebuilding would re-randomise every particle position mid-fade. Both
+    // signals matter: the toggle writes data-theme, the OS drives the media
+    // query when no explicit choice has been made.
+    const themeMql = window.matchMedia(DARK_SCHEME);
+    const onThemeChange = () => {
+      material.color.set(readColor());
+      if (!running) renderer.render(scene, camera);
+    };
+    const themeObserver = new MutationObserver(onThemeChange);
+
     resize();
     io.observe(host);
     ro.observe(parent);
@@ -209,8 +236,13 @@ export default function ParticleWindows({
       attributeFilter: ["data-particle-window"],
       subtree: true,
     });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     window.addEventListener("mousemove", onMouseMove);
     mql.addEventListener("change", onMotionChange);
+    themeMql.addEventListener("change", onThemeChange);
 
     return () => {
       clearTimeout(rebuildTimer);
@@ -218,8 +250,10 @@ export default function ParticleWindows({
       io.disconnect();
       ro.disconnect();
       mo.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("mousemove", onMouseMove);
       mql.removeEventListener("change", onMotionChange);
+      themeMql.removeEventListener("change", onThemeChange);
       if (points) {
         points.geometry.dispose();
         scene.remove(points);
