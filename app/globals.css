@@ -100,6 +100,10 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+  /* Anchors the Monogram layer and, via z-index, opens the stacking context
+     that lets it sit at -1: above this background, below every element */
+  position: relative;
+  z-index: 0;
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;

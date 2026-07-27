@@ -4,29 +4,9 @@
   flex-direction: column;
   align-items: center;
   font-family: var(--font-geist-sans);
-  background-color: var(--background);
-  /* Monogram. The whole motif is baked into one 420px tile — a 280px star at
-     the centre plus the same star straddling every corner — because
-     background-repeat tiles at exactly background-size, and CSS can neither
-     inset an image within its own tile nor place a second motif inside it.
-     The corner copies resolve, once repeated, into a second lattice offset by
-     half a period, and it is that interleave which closes the space between
-     stars into the round motif. Drawn at half the source size for HiDPI:
-     140px stars on a 210px period. */
-  background-image: url("/StarSquareWhiteTile.png");
-  background-size: 210px 210px;
-  background-repeat: repeat;
-}
-
-/* The navy star carries the dark backdrop, where the white one would vanish */
-:root[data-theme="dark"] .page {
-  background-image: url("/StarSquareTile.png");
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .page {
-    background-image: url("/StarSquareTile.png");
-  }
+  /* Deliberately no background-color. The monogram is a body-level layer at
+     z-index -1, so any opaque background here would hide it; body already
+     paints --background underneath. */
 }
 
 .main {

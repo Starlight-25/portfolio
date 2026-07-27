@@ -1,5 +1,6 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
+import Monogram from "./components/Monogram";
 import Navbar from "./components/Navbar";
 
 const geistSans = Geist({
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={geistSans.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Monogram />
         <Navbar />
         {children}
       </body>
