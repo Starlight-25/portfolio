@@ -18,8 +18,8 @@ const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
 // Pitched high: the visible stars live in the side gutters, hundreds of px
 // from wherever the cursor usually is, and an outline-only star needs a
 // strong foreshortening before the lean reads at all at that distance.
-const MAX_TILT = 55;
-const RANGE = 320;
+const MAX_TILT = 70;
+const RANGE = 240;
 
 /**
  * The star monogram behind the whole site, one element per star rather than a
