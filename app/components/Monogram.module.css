@@ -46,7 +46,12 @@
      ever writes targets, never tweens. */
   transform: translate(-50%, -50%) perspective(600px)
     rotate3d(var(--ax, 1), var(--ay, 0), 0, var(--tilt, 0deg));
-  transition: transform 0.5s ease;
+  /* The target retargets every mousemove frame, so `ease`'s slow start would
+     replay on every leg and compound into a mushy lag. ease-out starts at
+     full speed and only settles at the end — same curve family as the card
+     reveal in ProjectCard.module.css, shortened since this chases a moving
+     target rather than playing once. */
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   background-image: url("/star-light.png");
   background-size: contain;
   background-repeat: no-repeat;
