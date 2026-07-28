@@ -43,6 +43,88 @@
   justify-self: end;
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+/* Burger: hidden until the links stop fitting on one line. Sized and skinned
+   to match ThemeToggle so the two read as a pair. */
+.burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .burger:hover {
+    background-color: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+}
+
+.burger:active {
+  transform: scale(0.92);
+}
+
+.burger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.burgerBox {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+
+.burgerLine {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.burgerLine:nth-child(1) {
+  top: 0;
+}
+
+.burgerLine:nth-child(2) {
+  top: 5px;
+}
+
+.burgerLine:nth-child(3) {
+  top: 10px;
+}
+
+/* Open: the outer bars converge on the middle and cross, the middle fades */
+.burgerOpen .burgerLine:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.burgerOpen .burgerLine:nth-child(2) {
+  opacity: 0;
+}
+
+.burgerOpen .burgerLine:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger,
+  .burgerLine {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -194,35 +276,62 @@ a.link {
 }
 
 @media (max-width: 640px) {
+  /* Brand left, controls right — one line, whatever the link count */
   .nav {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 12px;
-    padding: 14px 20px;
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
   }
 
-  .brand {
-    justify-self: center;
+  .burger {
+    display: inline-flex;
   }
 
-  /* Nav stacks and centers on mobile — pin the toggle to the top-right corner
-     of the fixed header so it stays "top right" as the user asked. */
-  .actions {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    justify-self: auto;
-  }
-
+  /* The links leave the grid and become a panel under the bar. Positioned
+     against .header (the fixed ancestor), so top: 100% lands just below it. */
   .links {
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px 16px 16px;
+    background-color: var(--nav-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    /* Hidden with visibility rather than display: the panel keeps its box, so
+       the neon pill can be measured and placed on the active link while the
+       menu is still shut — it is already in position when it opens. visibility
+       still takes the links out of the tab order and the a11y tree. */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease,
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.25s;
   }
 
+  .linksOpen {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Full-width rows: the neon pill then reads as a highlighted row marking
+     the current page, which is the clearer signal in a stacked menu */
   .link {
-    padding: 6px 8px;
-    margin: -6px -8px;
-    font-size: 14px;
+    display: block;
+    padding: 11px 14px;
+    margin: 0;
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .links {
+    transition: none;
   }
 }

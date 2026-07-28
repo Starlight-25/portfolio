@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import SlidingPill from "./SlidingPill";
 import styles from "./Navbar.module.css";
 
-export default function NavLinks({ links }) {
+export default function NavLinks({ links, id, open = false, onNavigate }) {
   const pathname = usePathname();
   const listRef = useRef(null);
   const glassRef = useRef(null);
@@ -34,7 +34,10 @@ export default function NavLinks({ links }) {
 
   return (
     <ul
-      className={styles.links}
+      id={id}
+      className={
+        open ? `${styles.links} ${styles.linksOpen}` : styles.links
+      }
       ref={listRef}
       onMouseLeave={() => glassRef.current?.hide()}
     >
@@ -49,6 +52,7 @@ export default function NavLinks({ links }) {
               ref={isActive ? activeRef : null}
               className={styles.link}
               aria-current={isActive ? "page" : undefined}
+              onClick={onNavigate}
               onMouseEnter={(e) => glassRef.current?.moveTo(e.currentTarget)}
               onFocus={(e) => glassRef.current?.moveTo(e.currentTarget)}
               onBlur={(e) => {
