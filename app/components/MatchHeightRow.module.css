@@ -24,6 +24,13 @@
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* The row's opening line, held apart from the body so the photo can drop
+   between the two on phones. width: 100% keeps whatever sits inside as wide
+   as the text column, exactly as it was when it lived in .textSlide. */
+.titleSlot {
+  width: 100%;
+}
+
 /* Inner wrapper so a static header (e.g. the hero title) can sit above
    the sliding text; mirrors the .text column layout */
 .textSlide {
@@ -68,5 +75,30 @@
   .row {
     flex-direction: column;
     gap: 24px;
+  }
+
+  /* Drop the text column's own box so its two halves become row items and the
+     photo can be ordered between them. Safe on .text because it carries no
+     animation — .textSlide keeps its box, and with it its transform. The
+     photo's JS sizing takes the mobile branch here, so the height measured
+     from this element is no longer needed. */
+  .text {
+    display: contents;
+  }
+
+  /* Centred to sit square above the photo below it. The body keeps its left
+     edge — centring a paragraph would cost readability. */
+  .titleSlot {
+    order: 1;
+    text-align: center;
+  }
+
+  .photoReveal {
+    order: 2;
+    align-self: center;
+  }
+
+  .textSlide {
+    order: 3;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 import useRevealOnScroll from "./useRevealOnScroll";
 import styles from "./MatchHeightRow.module.css";
 
@@ -51,6 +51,24 @@ export default function MatchHeightRow({
     };
   }, []);
 
+  // The row's opening line is its title, and on phones the photo sits between
+  // that line and the body. An explicit `header` is the title when one is
+  // given — the hero passes a self-animating one, so it stays static here.
+  // Otherwise the first child plays the part and keeps the body's entrance,
+  // since that is where it used to live.
+  const hasHeader = header != null;
+  const items = Children.toArray(children);
+  const title = hasHeader ? header : items[0] ?? null;
+  const body = hasHeader ? items : items.slice(1);
+
+  const slide = [
+    styles.textReveal,
+    photoPosition === "left" ? styles.fromLeft : styles.fromRight,
+    revealed ? styles.revealed : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const photoEl = (
     <div
       ref={photoRef}
@@ -65,22 +83,21 @@ export default function MatchHeightRow({
       <PhotoComponent {...photoProps} size={size} />
     </div>
   );
-  // The header (if any) sits above the sliding content and stays static
+
   const textEl = (
     <div ref={textRef} className={styles.text}>
-      {header}
-      <div
-        className={[
-          styles.textSlide,
-          styles.textReveal,
-          photoPosition === "left" ? styles.fromLeft : styles.fromRight,
-          revealed ? styles.revealed : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-      >
-        {children}
-      </div>
+      {title && (
+        <div
+          className={
+            hasHeader ? styles.titleSlot : `${styles.titleSlot} ${slide}`
+          }
+        >
+          {title}
+        </div>
+      )}
+      {body.length > 0 && (
+        <div className={`${styles.textSlide} ${slide}`}>{body}</div>
+      )}
     </div>
   );
 
